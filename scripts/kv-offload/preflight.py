@@ -40,7 +40,7 @@ def run(cmd: list[str], check: bool = True) -> str:
 
 
 def in_image(shell: str, *mounts: str) -> str:
-    cmd = [*docker(), "run", "--rm", "--entrypoint", "sh"]
+    cmd = [*docker(), "run", "--rm", "--gpus", "all", "--entrypoint", "sh"]
     for mount in mounts:
         cmd += ["-v", mount]
     return run([*cmd, IMAGE, "-c", shell])

@@ -1,0 +1,52 @@
+{
+  "generated_at_utc": "2026-12-05T13:22:01.065761+00:00",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti, 16303 MiB, 1000 MiB, 610.88",
+  "image": "vllm/vllm-openai@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34",
+  "vllm_and_lmcache_versions": "0.32.0 0.5.6",
+  "help_flags_present": {
+    "--kv-offloading-backend": true,
+    "--kv-offloading-size": true,
+    "--kv-transfer-config": true,
+    "--enable-prompt-tokens-details": true,
+    "--kv-cache-memory-bytes": true
+  },
+  "chat_request_has_cache_salt_field": true,
+  "memory_mib": {
+    "MemTotal": 15513,
+    "MemAvailable": 6903,
+    "SwapTotal": 4096
+  },
+  "disk_candidates": [
+    {
+      "label": "bind mount on WSL disk",
+      "mount": "/home/thanu/kv-offload-disk:/kv-disk",
+      "filesystem_seen_in_container": "ext2/ext3",
+      "write_test": "536870912 bytes (537 MB, 512 MiB) copied, 0.458101 s, 1.2 GB/s",
+      "read_test": "536870912 bytes (537 MB, 512 MiB) copied, 0.242825 s, 2.2 GB/s",
+      "native_looking": true
+    },
+    {
+      "label": "Docker named volume",
+      "mount": "self-hosted-llm-lab_kv-disk:/kv-disk",
+      "filesystem_seen_in_container": "ext2/ext3",
+      "write_test": "536870912 bytes (537 MB, 512 MiB) copied, 0.372307 s, 1.4 GB/s",
+      "read_test": "536870912 bytes (537 MB, 512 MiB) copied, 0.136195 s, 3.9 GB/s",
+      "native_looking": true
+    }
+  ],
+  "disk_choice": {
+    "label": "bind mount on WSL disk",
+    "KV_DISK_MOUNT": "/home/thanu/kv-offload-disk"
+  },
+  "disk_choice_note": null,
+  "model_kv": {
+    "layers": 28,
+    "kv_heads": 4,
+    "head_dim": 128,
+    "dtype": "float16",
+    "bytes_per_token": 57344,
+    "expected_tokens_for_kv_cache_bytes": 18724.571428571428,
+    "kv_cache_memory_bytes": 1073741824
+  },
+  "server_log": null
+}

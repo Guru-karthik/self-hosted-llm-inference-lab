@@ -20,6 +20,12 @@ py="${PY:-$repo/.venv-mcp/bin/python}"
 container="llm-lab-kvoff-$arm"
 mkdir -p "$out"
 
+# Disk tier location: the preflight's choice unless KV_DISK_MOUNT is set.
+if [[ -z "${KV_DISK_MOUNT:-}" ]]; then
+  KV_DISK_MOUNT="$(python3 -c "import json;print(json.load(open('$repo/results/kv-offload/preflight.json'))['disk_choice']['KV_DISK_MOUNT'])")"
+fi
+export KV_DISK_MOUNT
+
 stop() { "${compose[@]}" stop "$arm" >/dev/null 2>&1 || true; }
 trap stop EXIT
 
