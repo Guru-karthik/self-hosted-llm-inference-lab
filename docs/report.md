@@ -220,7 +220,7 @@ Source: `results/kv-offload/a0/ to a4/ and results/kv-offload/preflight.json (by
 Source: `results/kv-offload/security/a1/, a2/, a3/ (tenant_timing_*.json)`
 <!-- END generated: kv-offload-security -->
 
-*What this does not show.* One machine on WSL2 storage; synthetic text; one model with dense attention, so storage only helps between turns; 64-token answers, one request at a time, no load; a deliberately small GPU cache; five runs in one session; no quality evaluation beyond a noisy text comparison; LMCache answers differ, so its speed is not comparable like for like; the security checks are 20 pairs of one length per case. Not a reimplementation of any published system.
+*What this does not show.* One machine on WSL2 storage; synthetic text; one model with dense attention, so storage only helps between turns; 64-token answers, one request at a time, no load; a deliberately small GPU cache; five runs in one session; no quality evaluation beyond a noisy text comparison; LMCache answers differ, so its speed is not comparable like for like; the security checks are 20 pairs per case at three lengths (one in the table, two in extra runs). Not a reimplementation of any published system.
 
 ## 5. Threats to validity
 
