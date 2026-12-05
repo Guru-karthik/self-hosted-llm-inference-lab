@@ -269,6 +269,58 @@ services:
       - --kv-transfer-config
       - '{"kv_connector":"LMCacheConnectorV1","kv_role":"kv_both"}'
 
+  # m1 (diagnostic for the LMCache output mismatch and the ignored cache_salt, not one of the five planned arms):
+  # LMCache MULTI-PROCESS mode. `lmcache server` (shipped in the pinned image) and vLLM run in ONE container, so no
+  # IPC or network sharing between containers is needed. Connector settings follow docs.lmcache.ai (quickstart, MP
+  # configuration); the docs page for vLLM is from the 0.34 tree, so this is a test, not a known-good recipe.
+  # GPU prefix caching is off, as in a3n, so every hit is an LMCache hit.
+  m1:
+    <<: *vllm
+    container_name: llm-lab-kvoff-m1
+    profiles: [m1]
+    environment:
+      HF_HUB_OFFLINE: "1"
+      LMCACHE_DISABLE_BANNER: "1"
+    entrypoint: ["bash", "-c"]
+    command:
+      - >-
+        lmcache server --host localhost --port 5555 --l1-size-gb 3 --eviction-policy LRU > /tmp/lmcache-server.log 2>&1 &
+        sleep 15; exec vllm serve --model Qwen/Qwen2.5-7B-Instruct-AWQ --served-model-name qwen2.5-7b-awq
+        --quantization awq --max-model-len 4608 --kv-cache-memory-bytes 1073741824 --max-num-seqs 8
+        --enable-prompt-tokens-details --no-enable-prefix-caching --disable-hybrid-kv-cache-manager
+        --kv-transfer-config '{"kv_connector":"LMCacheMPConnector","kv_role":"kv_both","kv_connector_module_path":"lmcache.integration.vllm.lmcache_mp_connector","kv_connector_extra_config":{"lmcache.mp.host":"localhost","lmcache.mp.port":5555}}'
+
+  # d5 (diagnostic): A3n plus LMCACHE_SAVE_DECODE_CACHE=True and PYTHONHASHSEED=0 (two settings from the LMCache
+  # warning and config that were not tried before; split them if this changes the answers).
+  d5:
+    <<: *vllm
+    container_name: llm-lab-kvoff-d5
+    profiles: [d5]
+    environment:
+      HF_HUB_OFFLINE: "1"
+      PYTHONHASHSEED: "0"
+      LMCACHE_CHUNK_SIZE: "256"
+      LMCACHE_LOCAL_CPU: "True"
+      LMCACHE_MAX_LOCAL_CPU_SIZE: "3"
+      LMCACHE_SAVE_DECODE_CACHE: "True"
+    command:
+      - --model
+      - Qwen/Qwen2.5-7B-Instruct-AWQ
+      - --served-model-name
+      - qwen2.5-7b-awq
+      - --quantization
+      - awq
+      - --max-model-len
+      - "4608"
+      - --kv-cache-memory-bytes
+      - "1073741824"
+      - --max-num-seqs
+      - "8"
+      - --enable-prompt-tokens-details
+      - --no-enable-prefix-caching
+      - --kv-transfer-config
+      - '{"kv_connector":"LMCacheConnectorV1","kv_role":"kv_both"}'
+
   # A4: LMCache with a local disk tier. The CPU buffer is kept small so that the resumed
   # sessions have to come from disk; its size is part of the recorded configuration.
   a4:

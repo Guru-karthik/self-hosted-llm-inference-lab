@@ -5,9 +5,9 @@
 # Needs .venv-mcp (or PY=...) with benchmark/requirements.txt. No sudo.
 set -euo pipefail
 
-arm="${1:?usage: $0 a0|a1|a2|a3|a3n|a4|d1|d2|d3|d4 [session_bench run options]}"
+arm="${1:?usage: $0 a0|a1|a2|a3|a3n|a4|d1|d2|d3|d4|d5|m1 [session_bench run options]}"
 shift
-case "$arm" in a0|a1|a2|a3|a3n|a4|d1|d2|d3|d4) ;; *) echo "unknown arm: $arm" >&2; exit 2 ;; esac
+case "$arm" in a0|a1|a2|a3|a3n|a4|d1|d2|d3|d4|d5|m1) ;; *) echo "unknown arm: $arm" >&2; exit 2 ;; esac
 
 if command -v docker >/dev/null 2>&1; then docker_cmd=(docker)
 elif command -v docker.exe >/dev/null 2>&1; then docker_cmd=(docker.exe)
@@ -30,7 +30,7 @@ stop() { "${compose[@]}" stop "$arm" >/dev/null 2>&1 || true; }
 trap stop EXIT
 
 # Only one of our containers may hold the GPU.
-for other in a0 a1 a2 a3 a3n a4 d1 d2 d3 d4; do
+for other in a0 a1 a2 a3 a3n a4 d1 d2 d3 d4 d5 m1; do
   [[ "$other" == "$arm" ]] || "${docker_cmd[@]}" compose -f "$repo/docker/compose.offload.yaml" \
     --profile "$other" stop "$other" >/dev/null 2>&1 || true
 done
