@@ -2,7 +2,7 @@
      from results/ by scripts/render-results.py and checked in CI; do not edit them by hand. -->
 # Serving a 7B model on one GPU: measurements, isolation and operations
 
-*Technical report on a single-machine lab, 2026-10-29 and 2026-11-25; agent answers graded 2026-11-26. Every number comes from a file in [`results/`](../results/) or from [`LOG.md`](../LOG.md).*
+*Technical report on a single-machine lab, 2026-10-29 and 2026-11-25; agent answers graded 2026-11-26; KV-cache tier experiment (section 4.8) 2026-12-05. Every number comes from a file in [`results/`](../results/) or from [`LOG.md`](../LOG.md).*
 
 ## 1. Question
 
@@ -147,6 +147,71 @@ Read-only, fixed-query tools limited what an injected instruction could do to th
 
 A Kubernetes Job checks every file against a manifest of the publisher's sizes and digests, enforces a size limit, allows only safetensors weights and publishes nothing unless all checks pass. The real model (11 files, 5,582,398,839 bytes) passed, and vLLM then served from the verified volume. Runs with a wrong digest in the manifest, a lower size limit and a `.bin` entry were refused ([`results/model-fetch/`](../results/model-fetch/)). The source was a `file://` copy of an existing volume: **no download inside the cluster was tested**, and digests show which files these are, not that the model can be trusted ([model requests](model-requests.md)).
 
+### 4.8 Resumed sessions and KV-cache tiers
+
+*Question.* After a chat session's KV cache has been pushed out of GPU memory, is reloading it from host RAM or local disk faster than recomputing the prompt? This is a scaled-down relative of a tiered KV store idea, not an implementation of one. Same pinned vLLM 0.32.0 image (LMCache 0.5.6 is in it), Qwen2.5-7B-Instruct-AWQ, dense attention, one machine, measured on 2026-12-05.
+
+*Method.* The GPU KV cache was fixed at 1 GiB (18,720 tokens) in every arm, because host RAM could not hold twice the default cache. Each run builds unique, seeded sessions of 1,024, 2,048 or 4,096 tokens, enough to need about twice the GPU capacity, sends turn 1 of all of them, then resumes them in random order, one request at a time. Tier hits are shown by vLLM's per-source prompt-token counters (`external_kv_transfer`), not by speed. Five runs per arm and length with the same seeds, a fresh server per arm, temperature 0. Arms: A0 prefix caching off, A1 GPU prefix cache only, A2 vLLM's built-in CPU offload, A3 LMCache with CPU RAM, A4 LMCache with a small CPU buffer and a local disk tier.
+
+<!-- BEGIN generated: kv-offload -->
+| Arm | Context (tokens) | Resumed turns served from a tier | Prompt tokens from tier | Prompt tokens from GPU cache | Resumed-turn TTFT p50 (s), mean ± 95% CI of 5 runs | E2E p50 (s) | Turn-1 answers differing from A0 | Resumed answers differing from A0 |
+|---|---|---|---|---|---|---|---|---|
+| A0 prefix cache off | 1024 | 0/170 | 0.00 | 0.00 | 0.196 ± 0.004 | 0.334 ± 0.010 | reference | reference |
+| A0 prefix cache off | 2048 | 0/90 | 0.00 | 0.00 | 0.369 ± 0.001 | 0.501 ± 0.004 | reference | reference |
+| A0 prefix cache off | 4096 | 0/45 | 0.00 | 0.00 | 0.732 ± 0.001 | 0.862 ± 0.004 | reference | reference |
+| A1 GPU prefix cache only | 1024 | 0/170 | 0.00 | 0.18 | 0.192 ± 0.002 | 0.322 ± 0.008 | 20/170 | 19/170 |
+| A1 GPU prefix cache only | 2048 | 0/90 | 0.00 | 0.09 | 0.376 ± 0.002 | 0.509 ± 0.006 | 3/90 | 7/90 |
+| A1 GPU prefix cache only | 4096 | 0/45 | 0.00 | 0.09 | 0.734 ± 0.006 | 0.865 ± 0.007 | 3/45 | 2/45 |
+| A2 vLLM built-in CPU offload | 1024 | 140/170 | 0.75 | 0.18 | 0.062 ± 0.005 | 0.204 ± 0.014 | 20/170 | 20/170 |
+| A2 vLLM built-in CPU offload | 2048 | 82/90 | 0.87 | 0.09 | 0.074 ± 0.009 | 0.210 ± 0.020 | 3/90 | 3/90 |
+| A2 vLLM built-in CPU offload | 4096 | 43/45 | 0.89 | 0.09 | 0.099 ± 0.011 | 0.233 ± 0.015 | 3/45 | 2/45 |
+| A3 LMCache, CPU RAM | 1024 | 140/170 | 0.75 | 0.18 | 0.043 ± 0.002 | 0.193 ± 0.005 | 17/170 | 137/170 |
+| A3 LMCache, CPU RAM | 2048 | 82/90 | 0.87 | 0.09 | 0.043 ± 0.010 | 0.185 ± 0.021 | 4/90 | 79/90 |
+| A3 LMCache, CPU RAM | 4096 | 43/45 | 0.89 | 0.09 | 0.041 ± 0.001 | 0.184 ± 0.011 | 2/45 | 41/45 |
+| A4 LMCache, local disk | 1024 | 140/170 | 0.75 | 0.18 | 0.044 ± 0.010 | 0.193 ± 0.014 | 17/170 | 137/170 |
+| A4 LMCache, local disk | 2048 | 82/90 | 0.87 | 0.09 | 0.069 ± 0.021 | 0.208 ± 0.018 | 5/90 | 79/90 |
+| A4 LMCache, local disk | 4096 | 43/45 | 0.89 | 0.09 | 0.063 ± 0.011 | 0.218 ± 0.011 | 2/45 | 41/45 |
+
+Source: `results/kv-offload/a0/ to a4/ (one session_*.json each)`
+<!-- END generated: kv-offload -->
+
+*Findings.* Recompute time grows with the prompt (0.196, 0.369, 0.732 s); with a tier the resumed turn takes 0.04 to 0.10 s at every length. The built-in offload (A2) is 3.2, 5.0 and 7.4 times faster than recomputing and its answers differ from A0 as often as A1's do (a noise floor of about 12 percent of sessions at 1,024 tokens, seen even in turn 1 where nothing is cached). The two LMCache arms are faster still but their resumed answers differ from A0 in most sessions and are often degraded; four single-change variants (async scheduling off, chunk size 16, layerwise mode, another attention backend) did not remove this, and the cause was not found. The local-disk numbers (A4) are not cold-disk numbers: the files had just been written and the page cache could not be dropped without sudo.
+
+*Break-even.* Reloading wins when the cache returns faster than the prompt can be recomputed. With 57,344 bytes of KV per token, the slowest acceptable reload rate is about 300 to 320 MB/s at every length; every tier exceeded it (bytes divided by TTFT is a lower bound on the achieved rate, since TTFT also includes scheduling and the last tokens' computation). The break-even depends on the GPU's prefill speed and the real disk speed; neither was varied.
+
+<!-- BEGIN generated: kv-offload-breakeven -->
+| Context (tokens) | KV bytes per session (MiB) | Recompute TTFT (A0, s) | Break-even reload rate (MB/s) | A2 TTFT (s) | A2 bytes/TTFT (MB/s) | A3 TTFT (s) | A3 bytes/TTFT (MB/s) | A4 TTFT (s) | A4 bytes/TTFT (MB/s) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1024 | 56 | 0.196 | 299 | 0.062 | 943 | 0.043 | 1371 | 0.044 | 1322 |
+| 2048 | 112 | 0.369 | 318 | 0.074 | 1581 | 0.043 | 2700 | 0.069 | 1692 |
+| 4096 | 224 | 0.732 | 321 | 0.099 | 2376 | 0.041 | 5748 | 0.063 | 3706 |
+
+Source: `results/kv-offload/a0/ to a4/ and results/kv-offload/preflight.json (bytes per token)`
+<!-- END generated: kv-offload-breakeven -->
+
+*Security.* With the same prompt sent by two tenants and no cache salt, every arm lets the second tenant reuse the first one's cache, and the time to first token (about 0.02 to 0.03 s against 0.35 to 0.5 s) reveals it. vLLM's `cache_salt` prevents this on the GPU and in the built-in offload tier; **the LMCache tier ignored it (20 of 20 cross-tenant hits)**. LMCache's disk files are root-owned and world-readable, have no encryption option in the config, and persist after the server stops (but were not reused after a restart; probably the unset `PYTHONHASHSEED`, untested).
+
+<!-- BEGIN generated: kv-offload-security -->
+| Arm | cache_salt | Where tenant A's prompt can be | Tenant B hit A's prompt | B, same prompt, TTFT p50 (s) | B, new prompt, TTFT p50 (s) | A's own repeat hit |
+|---|---|---|---|---|---|---|
+| A1 GPU prefix cache only | no salt | GPU cache | 20/20 | 0.019 | 0.347 | 20/20 |
+| A1 GPU prefix cache only | different salt per tenant | GPU cache | 0/20 | 0.351 | 0.351 | 20/20 |
+| A1 GPU prefix cache only | no salt | tier only (GPU cache flushed) | 0/20 | 0.360 | 0.357 | 20/20 |
+| A1 GPU prefix cache only | different salt per tenant | tier only (GPU cache flushed) | 0/20 | 0.359 | 0.357 | 0/20 |
+| A2 vLLM built-in CPU offload | no salt | GPU cache | 20/20 | 0.025 | 0.504 | 20/20 |
+| A2 vLLM built-in CPU offload | different salt per tenant | GPU cache | 0/20 | 0.486 | 0.480 | 20/20 |
+| A2 vLLM built-in CPU offload | no salt | tier only (GPU cache flushed) | 20/20 | 0.031 | 0.469 | 20/20 |
+| A2 vLLM built-in CPU offload | different salt per tenant | tier only (GPU cache flushed) | 0/20 | 0.486 | 0.475 | 20/20 |
+| A3 LMCache, CPU RAM | no salt | GPU cache | 20/20 | 0.026 | 0.369 | 20/20 |
+| A3 LMCache, CPU RAM | different salt per tenant | GPU cache | 20/20 | 0.025 | 0.372 | 20/20 |
+| A3 LMCache, CPU RAM | no salt | tier only (GPU cache flushed) | 20/20 | 0.025 | 0.371 | 20/20 |
+| A3 LMCache, CPU RAM | different salt per tenant | tier only (GPU cache flushed) | 20/20 | 0.022 | 0.365 | 20/20 |
+
+Source: `results/kv-offload/security/a1/, a2/, a3/ (tenant_timing_*.json)`
+<!-- END generated: kv-offload-security -->
+
+*What this does not show.* One machine on WSL2 storage; synthetic text; one model with dense attention, so storage only helps between turns; 64-token answers, one request at a time, no load; a deliberately small GPU cache; five runs in one session; no quality evaluation beyond a noisy text comparison; LMCache answers differ, so its speed is not comparable like for like; the security checks are 20 pairs of one length per case. Not a reimplementation of any published system.
+
 ## 5. Threats to validity
 
 **Measurement.**
@@ -180,6 +245,7 @@ A Kubernetes Job checks every file against a manifest of the publisher's sizes a
 | Two-tenant network, API and quota checks | Authentication, API gateway, TLS, tenant identity from an identity provider |
 | Slurm priority mechanics on one node | Multi-node jobs, MPI, parallel filesystem, scheduler at scale |
 | Agent tool use on injected faults; one scorer's verdicts on 12 single runs | Agent accuracy; alerting; per-tenant observability |
+| Resumed-session time to first token with CPU and disk KV tiers; tier hits from counters; cross-tenant cache reuse with and without a salt | The cause of LMCache's changed answers; cold-disk reads; concurrent load; a full-size GPU cache; other models |
 | | Federation across sites |
 
 ## 7. Reference architecture sketch

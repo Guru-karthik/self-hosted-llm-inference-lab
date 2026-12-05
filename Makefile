@@ -8,7 +8,8 @@ PY ?= python3
 
 .PHONY: test lint helm-validate docker-ollama docker-vllm bench-ollama bench-vllm \
         k8s-gpu-plugin k8s-vllm k8s-monitoring k8s-dashboard bench-k8s grafana-password \
-        k8s-timeslicing k8s-single-gpu k8s-tenants isolation-test render render-check
+        k8s-timeslicing k8s-single-gpu k8s-tenants isolation-test render render-check \
+        kv-offload-preflight kv-offload-arm kv-offload-security kv-offload-manifest
 
 test:
 	$(PY) -m pytest -q benchmark/tests
@@ -112,3 +113,18 @@ render:
 
 render-check:
 	$(PY) scripts/render-results.py --check
+
+# --- KV-cache tier experiment (needs Docker with the GPU; scale the k3s vLLM to 0 first) ---
+kv-offload-preflight:
+	$(PY) scripts/kv-offload/preflight.py
+
+# One arm per call: make kv-offload-arm ARM=a2 (a0 a1 a2 a3 a4). Same seeds in every arm.
+kv-offload-arm:
+	PY=$(PY) scripts/kv-offload/run-arm.sh $(ARM) --runs 5 --lengths 1024 2048 4096 --seed 1000
+
+# Cross-tenant timing for one arm: make kv-offload-security ARM=a2 (a1 a2 a3; a3 needs MAX_TOKENS=8)
+kv-offload-security:
+	PY=$(PY) RUNNER=tenant_timing scripts/kv-offload/run-arm.sh $(ARM) --max-tokens $(or $(MAX_TOKENS),1)
+
+kv-offload-manifest:
+	$(PY) scripts/kv-offload/make-manifest.py
