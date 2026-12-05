@@ -330,3 +330,11 @@ Question: does keeping an evicted session's KV cache in host RAM or on local dis
 - `benchmark/session_bench.py` and `benchmark/tests/test_session_bench.py` (12 new tests; 29 benchmark tests pass). `bench.py` is not changed.
 - `docker/compose.offload.yaml` (arms a0 to a4, port 8010, own container names, fixed KV cache and `--max-model-len 4608`), `scripts/kv-offload/run-arm.sh`, `scripts/kv-offload/preflight.py`.
 - Existing configs, results and `docker/compose.yaml` untouched.
+
+### Preflight (2026-12-05, `scripts/kv-offload/preflight.py` -> `results/kv-offload/preflight.json`)
+- Problem: the first run failed. `vllm serve --help=all` in a container without `--gpus all` stops with `Failed to infer device type`. The probe containers now start with `--gpus all`; they only look, and the k3s vLLM was still running.
+- vLLM 0.32.0 and LMCache 0.5.6 in the pinned image; all five flags present; chat requests have `cache_salt`.
+- Host memory: 15,513 MiB visible, 6,903 MiB available, 4,096 MiB swap.
+- Disk tier candidates, both seen as ext4 from inside the container (`stat -f` prints it as `ext2/ext3`): bind mount of `/home/thanu/kv-offload-disk` on the WSL ext4 disk (write 1.2 GB/s with fsync, read 2.2 GB/s) and the Docker named volume `self-hosted-llm-lab_kv-disk` (1.4 and 3.9 GB/s). Neither is `/mnt/c`. The read figures follow a write of the same 512 MiB and are probably served from the page cache, so they are upper bounds, not disk speeds. The bind mount is used.
+- Per-token KV bytes from config.json: 57,344 (28 layers, 4 KV heads, head dim 128, float16); 1 GiB therefore expects 18,724.6 tokens. The comparison with the capacity vLLM logs is added after the first arm starts.
+- Created on the machine by this step: directory `~/kv-offload-disk` and Docker volume `self-hosted-llm-lab_kv-disk`.
