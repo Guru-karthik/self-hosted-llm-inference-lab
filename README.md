@@ -432,7 +432,17 @@ Single node, so no node selection, topology, or multi-node jobs; no MPI (the PMI
 - Recomputing costs time in proportion to the prompt: 0.196, 0.369 and 0.732 s (A0). A1 gains nothing because the GPU cache holds only the most recent 9 to 18 percent of the resumed tokens. With a tier, the resumed turn takes 0.04 to 0.10 s whatever the length.
 - **A2 (built-in CPU offload) is the result I trust most**: 3.2, 5.0 and 7.4 times faster than A0 at the three lengths, tier hits for 140/170, 82/90 and 43/45 resumed turns, and answers that differ from A0 about as often as A1's do. That rate (20 of 170 at L = 1,024 even in turn 1, where nothing is cached) is the noise floor: temperature-0 output is not bit-stable across server starts and batch shapes here.
 - **A3 and A4 (LMCache) are faster still but their resumed answers are different**: 137/170, 79/90 and 41/45 differ from A0, far above the noise floor, and many are visibly degraded; after a full LMCache load the model sometimes returns no text at all. I tried four single changes ([`LOG.md`](LOG.md), `results/kv-offload/smoke3/`): no async scheduling, LMCache chunk size 16, layerwise mode (the engine died on its first request) and the Triton attention backend. None fixed it. I did not try LMCache's multi-process mode or another LMCache version, and I did not find the cause. Treat A3 and A4 times as "fast and wrong", not as equivalent to recomputing.
-- **A4 is not a cold-disk measurement.** The files had just been written and I could not drop the page cache (no sudo), so reads were very likely served from RAM. The disk's own sequential read was 2.2 GB/s in a `dd` test ([preflight](results/kv-offload/preflight.json)).
+- **A4 in the main table is not a cold-disk measurement**: the files had just been written, so reads were probably served from RAM. A second A4 run dropped the files from the page cache between turn 1 and the resumed turns (`posix_fadvise`, no root needed; checked on a probe file: 5 to 6.5 GB/s warm, 2.0 GB/s after the drop; the disk's own `dd` read was 2.2 GB/s, [preflight](results/kv-offload/preflight.json)). With a cold page cache the resumed turn is still 4 to 6.5 times faster than recomputing, but at L = 4,096 it is slower than the warm run and its interval is wide:
+
+<!-- BEGIN generated: kv-offload-cold -->
+| Context (tokens) | Recompute (A0), TTFT p50 (s) | A4, files possibly in page cache (s) | A4, page cache dropped before the resumed turns (s) | Speed-up of cold A4 over recompute | Resumed turns from the tier (cold run) |
+|---|---|---|---|---|---|
+| 1024 | 0.196 ± 0.004 | 0.044 ± 0.010 | 0.049 ± 0.001 | 4.0x | 140/170 |
+| 2048 | 0.369 ± 0.001 | 0.069 ± 0.021 | 0.066 ± 0.001 | 5.6x | 82/90 |
+| 4096 | 0.732 ± 0.001 | 0.063 ± 0.011 | 0.113 ± 0.045 | 6.5x | 43/45 |
+<!-- END generated: kv-offload-cold -->
+
+  The 0.5 GiB LMCache CPU buffer can still serve the newest chunks, so this is "cold page cache", not "every byte read from the disk". The answers of this run are as wrong as the main A4 run (LMCache problem above).
 
 **Break-even.** A reload is worth it when the cache can be brought back faster than the prompt can be recomputed: KV bytes per session (57,344 B per token times L) divided by the recompute time gives the slowest acceptable reload rate. "Bytes/TTFT" in the table is a lower bound on what each tier achieved, because the TTFT also contains scheduling and the computation of the last tokens.
 
@@ -573,7 +583,7 @@ Note: the Makefile targets were written from the commands I ran by hand. `make t
 - I did not compare the same quantisation format across engines, or measure output quality.
 - No multi-node, multi-GPU, authentication, TLS, autoscaling or alerting setup (Alertmanager is disabled). Multi-tenancy only in the limited form [above](#two-tenants-on-one-gpu).
 - No screenshots of the dashboard.
-- KV-cache tiers: I did not find why LMCache changes the resumed answers (LMCache multi-process mode, `PYTHONHASHSEED` and another LMCache version were not tried), did not measure a cold disk (page cache could not be dropped without sudo), did not test under concurrent load, other models or a full-size GPU cache, and did not look at the permissions of the built-in offload tier's shared memory. The tier's hit rate and the output comparison are from one session on one machine.
+- KV-cache tiers: I did not find why LMCache changes the resumed answers (six single-change variants and the multi-process mode were tried, see [`LOG.md`](LOG.md); the multi-process mode does not start on this machine, and another LMCache version was not tried), did not test under concurrent load, other models or a full-size GPU cache, and did not look at the permissions of the built-in offload tier's shared memory. The tier's hit rate and the output comparison are from one session on one machine.
 - Did not run the Docker or Kubernetes `make` targets locally (`make` was not installed at the time of those runs); the underlying commands were run individually.
 
 ## How this maps to a sovereign multi-tenant platform

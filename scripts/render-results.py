@@ -176,6 +176,22 @@ def kv_offload_security() -> str:
                   "B, same prompt, TTFT p50 (s)", "B, new prompt, TTFT p50 (s)", "A's own repeat hit"], rows)
 
 
+def kv_offload_cold() -> str:
+    arms = kv_levels()
+    cold = {level["length"]: level for level in one_file("kv-offload/cold/a4/session_*.json")["levels"]}
+    rows = []
+    for length in sorted(cold):
+        recompute = arms["a0"][length]["across_runs"]["ttft_p50_seconds"]["mean"]
+        cold_mean = cold[length]["across_runs"]["ttft_p50_seconds"]["mean"]
+        rows.append([str(length), interval(arms["a0"][length], "ttft_p50_seconds", 3),
+                     interval(arms["a4"][length], "ttft_p50_seconds", 3), interval(cold[length], "ttft_p50_seconds", 3),
+                     f"{recompute / cold_mean:.1f}x",
+                     f"{cold[length]['ttft_by_hit_type']['tier_hit']['n']}/{sum(h['n'] for h in cold[length]['ttft_by_hit_type'].values())}"])
+    return table(["Context (tokens)", "Recompute (A0), TTFT p50 (s)", "A4, files possibly in page cache (s)",
+                  "A4, page cache dropped before the resumed turns (s)", "Speed-up of cold A4 over recompute",
+                  "Resumed turns from the tier (cold run)"], rows)
+
+
 def kv_breakeven() -> str:
     preflight = json.loads((RESULTS / "kv-offload" / "preflight.json").read_text())
     per_token = preflight["model_kv"]["bytes_per_token"]
@@ -196,7 +212,8 @@ def kv_breakeven() -> str:
 
 TABLES = {"single-runs": single_runs, "startup": startup, "sharing": sharing,
           "repeated-runs": repeated_runs, "slurm-array": slurm_array,
-          "kv-offload": kv_offload, "kv-offload-security": kv_offload_security, "kv-offload-breakeven": kv_breakeven}
+          "kv-offload": kv_offload, "kv-offload-security": kv_offload_security, "kv-offload-breakeven": kv_breakeven,
+          "kv-offload-cold": kv_offload_cold}
 
 
 SOURCES = {
@@ -208,12 +225,13 @@ SOURCES = {
     "slurm-array": "results/slurm/bench/",
     "kv-offload": "results/kv-offload/a0/ to a4/ (one session_*.json each)",
     "kv-offload-security": "results/kv-offload/security/a1/, a2/, a3/ (tenant_timing_*.json)",
+    "kv-offload-cold": "results/kv-offload/a0/, a4/ and cold/a4/ (session_*.json)",
     "kv-offload-breakeven": "results/kv-offload/a0/ to a4/ and results/kv-offload/preflight.json (bytes per token)",
 }
 # Document -> (tables it contains, whether each table is followed by its source files).
 TARGETS = {
     "README.md": (list(TABLES), False),
-    "docs/report.md": (["repeated-runs", "startup", "sharing", "kv-offload", "kv-offload-security", "kv-offload-breakeven"], True),
+    "docs/report.md": (["repeated-runs", "startup", "sharing", "kv-offload", "kv-offload-security", "kv-offload-breakeven", "kv-offload-cold"], True),
 }
 
 

@@ -175,7 +175,17 @@ A Kubernetes Job checks every file against a manifest of the publisher's sizes a
 Source: `results/kv-offload/a0/ to a4/ (one session_*.json each)`
 <!-- END generated: kv-offload -->
 
-*Findings.* Recompute time grows with the prompt (0.196, 0.369, 0.732 s); with a tier the resumed turn takes 0.04 to 0.10 s at every length. The built-in offload (A2) is 3.2, 5.0 and 7.4 times faster than recomputing and its answers differ from A0 as often as A1's do (a noise floor of about 12 percent of sessions at 1,024 tokens, seen even in turn 1 where nothing is cached). The two LMCache arms are faster still but their resumed answers differ from A0 in most sessions and are often degraded; four single-change variants (async scheduling off, chunk size 16, layerwise mode, another attention backend) did not remove this, and the cause was not found. The local-disk numbers (A4) are not cold-disk numbers: the files had just been written and the page cache could not be dropped without sudo.
+*Findings.* Recompute time grows with the prompt (0.196, 0.369, 0.732 s); with a tier the resumed turn takes 0.04 to 0.10 s at every length. The built-in offload (A2) is 3.2, 5.0 and 7.4 times faster than recomputing and its answers differ from A0 as often as A1's do (a noise floor of about 12 percent of sessions at 1,024 tokens, seen even in turn 1 where nothing is cached). The two LMCache arms are faster still but their resumed answers differ from A0 in most sessions and are often degraded; four single-change variants (async scheduling off, chunk size 16, layerwise mode, another attention backend) did not remove this, and the cause was not found. The main A4 numbers are warm (the files had just been written). With the page cache dropped between turn 1 and the resumed turns, A4 takes 0.049, 0.066 and 0.113 s, still 4.0 to 6.5 times faster than recomputing, but slower than the warm run at 4,096 tokens.
+
+<!-- BEGIN generated: kv-offload-cold -->
+| Context (tokens) | Recompute (A0), TTFT p50 (s) | A4, files possibly in page cache (s) | A4, page cache dropped before the resumed turns (s) | Speed-up of cold A4 over recompute | Resumed turns from the tier (cold run) |
+|---|---|---|---|---|---|
+| 1024 | 0.196 ± 0.004 | 0.044 ± 0.010 | 0.049 ± 0.001 | 4.0x | 140/170 |
+| 2048 | 0.369 ± 0.001 | 0.069 ± 0.021 | 0.066 ± 0.001 | 5.6x | 82/90 |
+| 4096 | 0.732 ± 0.001 | 0.063 ± 0.011 | 0.113 ± 0.045 | 6.5x | 43/45 |
+
+Source: `results/kv-offload/a0/, a4/ and cold/a4/ (session_*.json)`
+<!-- END generated: kv-offload-cold -->
 
 *Break-even.* Reloading wins when the cache returns faster than the prompt can be recomputed. With 57,344 bytes of KV per token, the slowest acceptable reload rate is about 300 to 320 MB/s at every length; every tier exceeded it (bytes divided by TTFT is a lower bound on the achieved rate, since TTFT also includes scheduling and the last tokens' computation). The break-even depends on the GPU's prefill speed and the real disk speed; neither was varied.
 
@@ -245,7 +255,7 @@ Source: `results/kv-offload/security/a1/, a2/, a3/ (tenant_timing_*.json)`
 | Two-tenant network, API and quota checks | Authentication, API gateway, TLS, tenant identity from an identity provider |
 | Slurm priority mechanics on one node | Multi-node jobs, MPI, parallel filesystem, scheduler at scale |
 | Agent tool use on injected faults; one scorer's verdicts on 12 single runs | Agent accuracy; alerting; per-tenant observability |
-| Resumed-session time to first token with CPU and disk KV tiers; tier hits from counters; cross-tenant cache reuse with and without a salt | The cause of LMCache's changed answers; cold-disk reads; concurrent load; a full-size GPU cache; other models |
+| Resumed-session time to first token with CPU and disk KV tiers; tier hits from counters; cross-tenant cache reuse with and without a salt | The cause of LMCache's changed answers; concurrent load; a full-size GPU cache; other models |
 | | Federation across sites |
 
 ## 7. Reference architecture sketch

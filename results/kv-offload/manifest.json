@@ -249,6 +249,11 @@
       "started_utc": "2026-12-05T16:54:06.583942+00:00"
     }
   },
+  "a4_cold_page_cache_run": {
+    "result_file": "results/kv-offload/cold/a4/session_20261205T181450Z.json",
+    "sha256": "f2d6571566722f3663e44387ad7efd6e1f34516bbfe15cb0211f5936279080f3",
+    "page_cache_drop": "scripts/kv-offload/drop-page-cache.py between turn 1 and the resumed turns"
+  },
   "security_files_sha256": {
     "results/kv-offload/security/a1/tenant_timing_20261205T171935Z.json": "1c6a03581b067b25543a1661d7369c05c2380d2a8275a374fa885cec3b2cbe7c",
     "results/kv-offload/security/a2/tenant_timing_20261205T172614Z.json": "962d02fee3ec200d2d6954fcfe8c0d402793b95ad48e3740535e95c9b4b7c405",

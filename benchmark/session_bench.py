@@ -20,6 +20,7 @@ import json
 import math
 import random
 import re
+import subprocess
 import sys
 import time
 from datetime import datetime, timezone
@@ -286,6 +287,8 @@ def run_level(args: argparse.Namespace, length: int, count_tokens: Callable[[str
             sessions.append({"index": index, "messages": messages, "answer": turn1["text"],
                              "turn1_prompt_tokens": turn1["prompt_tokens"]})
         turn1_seconds = time.monotonic() - started
+        if args.before_resume_cmd:
+            subprocess.run(args.before_resume_cmd, shell=True, check=True)
         order = list(range(sessions_n))
         random.Random(seed).shuffle(order)
         records = []
@@ -329,7 +332,7 @@ def run_experiment(args: argparse.Namespace) -> Path:
         "gpu_devices": gpu_info(), "peak_vram_mib": peak,
         "settings": {"lengths": args.lengths, "runs": args.runs, "seed": args.seed, "sessions_override": args.sessions,
                      "gpu_kv_tokens": args.gpu_kv_tokens, "output_tokens": OUTPUT_TOKENS,
-                     "cache_salt_used": bool(args.cache_salt)},
+                     "cache_salt_used": bool(args.cache_salt), "before_resume_cmd": args.before_resume_cmd},
         "levels": levels,
     }
     path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
@@ -362,6 +365,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     run.add_argument("--runs", type=int, default=5)
     run.add_argument("--seed", type=int, default=1000)
     run.add_argument("--sessions", type=int, default=0, help="override the computed number of sessions (smoke runs)")
+    run.add_argument("--before-resume-cmd", default="", help="shell command run between turn 1 and the resumed turns (e.g. dropping the page cache)")
     run.add_argument("--cache-salt", default=None)
     run.add_argument("--timeout", type=float, default=300)
     run.add_argument("--output-dir", type=Path, default=Path("results/kv-offload"))

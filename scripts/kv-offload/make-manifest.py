@@ -44,7 +44,10 @@ def main() -> int:
         "disk_tier_path": pre["disk_choice"]["KV_DISK_MOUNT"], "seeds": "seed 1000 + run number 1 to 5, identical in every arm",
         "tier_sizes": {"a2": "3 GiB (--kv-offloading-size 3)", "a3": "3 GiB (LMCACHE_MAX_LOCAL_CPU_SIZE)",
                        "a4": "0.5 GiB CPU buffer + 8 GiB disk (LMCACHE_MAX_LOCAL_DISK_SIZE)"},
-        "arms": arms, "security_files_sha256": security,
+        "arms": arms, "a4_cold_page_cache_run": {"result_file": str(next((KV / "cold" / "a4").glob("session_*.json")).relative_to(ROOT)),
+                                                  "sha256": sha(next((KV / "cold" / "a4").glob("session_*.json"))),
+                                                  "page_cache_drop": "scripts/kv-offload/drop-page-cache.py between turn 1 and the resumed turns"},
+        "security_files_sha256": security,
         "diagnostic_files": "results/kv-offload/smoke*/ (smoke runs and LMCache diagnosis d1 to d4; not part of any table)",
         "storage_facts": "results/kv-offload/security/storage-facts.json",
     }
