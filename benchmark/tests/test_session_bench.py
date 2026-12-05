@@ -7,6 +7,7 @@ from benchmark.session_bench import (
     compare_outputs,
     consume_session_stream,
     first_messages,
+    hit_type,
     hit_shares,
     parse_args,
     parse_source_tokens,
@@ -99,7 +100,7 @@ def test_consume_session_stream_without_usage_details():
 
 
 def record(ttft, compute, gpu, tier, ok=True):
-    return {"success": ok, "ttft_seconds": ttft if ok else None, "e2e_seconds": ttft + 0.4,
+    return {"success": ok, "ttft_seconds": ttft if ok else None, "e2e_seconds": ttft + 0.4, "turn1_prompt_tokens": 1000,
             "source_tokens": {"local_compute": compute, "local_cache_hit": gpu, "external_kv_transfer": tier}}
 
 
@@ -111,7 +112,7 @@ def test_summarize_run_and_split_by_hit():
     split = split_by_hit(records)
     assert split["tier_hit"]["ttft_p50_seconds"] == 0.1
     assert split["miss"]["ttft_p50_seconds"] == 0.3
-    assert split["gpu_hit_only"]["n"] == 1
+    assert split["gpu_hit"]["n"] == 1
 
 
 def test_summarize_level_gives_interval_across_runs():
@@ -136,3 +137,14 @@ def test_parse_args_rejects_bad_values():
     args = parse_args(["run", "--arm", "a", "--base-url", "u", "--model", "m", "--gpu-kv-tokens", "100"])
     assert args.lengths == [1024, 2048, 4096] and args.runs == 5
     assert json.dumps(args.output_dir.as_posix()) == '"results/kv-offload"'
+
+
+def test_hit_type_ignores_the_shared_template_block():
+    base = {"turn1_prompt_tokens": 1000}
+    def kind(compute, gpu, tier):
+        return hit_type({**base, "source_tokens": {"local_compute": compute, "local_cache_hit": gpu,
+                                                    "external_kv_transfer": tier}})
+    assert kind(1000, 16, 0) == "miss"          # only the shared 16-token block was cached
+    assert kind(60, 16, 980) == "tier_hit"
+    assert kind(60, 980, 0) == "gpu_hit"
+    assert kind(60, 300, 300) == "mixed_hit"

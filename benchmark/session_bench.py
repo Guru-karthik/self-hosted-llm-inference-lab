@@ -205,22 +205,38 @@ def summarize_run(records: list[dict[str, Any]]) -> dict[str, Any]:
         "ttft_p50_seconds": median(ttfts), "ttft_p95_seconds": nearest_rank_percentile(ttfts, 0.95),
         "e2e_p50_seconds": median([r["e2e_seconds"] for r in ok]),
         "source_tokens": totals,
-        "requests_with_tier_hit": sum(r["source_tokens"]["external_kv_transfer"] > 0 for r in ok),
+        "requests_with_tier_hit": sum(hit_type(r) == "tier_hit" for r in ok),
     }
     summary.update(hit_shares(totals))
     return summary
 
 
+HIT_TYPES = ("tier_hit", "gpu_hit", "mixed_hit", "miss")
+
+
+def hit_type(record: dict[str, Any]) -> str:
+    """Where most of a resumed turn's first-turn prefix came from.
+
+    A tiny hit does not count: every request shares one 16-token template block, so "any hit"
+    would label fully recomputed sessions as hits. A request is a tier hit (or GPU hit) when
+    at least half of its turn-1 prompt tokens came from that source, mixed when the two together
+    reach half, and a miss otherwise.
+    """
+    half = record["turn1_prompt_tokens"] / 2
+    external = record["source_tokens"]["external_kv_transfer"]
+    local = record["source_tokens"]["local_cache_hit"]
+    if external >= half:
+        return "tier_hit"
+    if local >= half:
+        return "gpu_hit"
+    return "mixed_hit" if external + local >= half else "miss"
+
+
 def split_by_hit(records: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
-    """Median TTFT of requests that got tier tokens, and of requests recomputed in full."""
+    """Median TTFT by hit type (see hit_type)."""
     ok = [r for r in records if r["success"]]
-    tier = [r["ttft_seconds"] for r in ok if r["source_tokens"]["external_kv_transfer"] > 0]
-    gpu_only = [r["ttft_seconds"] for r in ok if r["source_tokens"]["external_kv_transfer"] == 0
-                and r["source_tokens"]["local_cache_hit"] > 0]
-    miss = [r["ttft_seconds"] for r in ok if r["source_tokens"]["external_kv_transfer"] == 0
-            and r["source_tokens"]["local_cache_hit"] == 0]
-    return {name: {"n": len(values), "ttft_p50_seconds": median(values)}
-            for name, values in (("tier_hit", tier), ("gpu_hit_only", gpu_only), ("miss", miss))}
+    return {name: {"n": len(group), "ttft_p50_seconds": median(group)}
+            for name in HIT_TYPES for group in [[r["ttft_seconds"] for r in ok if hit_type(r) == name]]}
 
 
 def summarize_level(run_summaries: list[dict[str, Any]], all_records: list[dict[str, Any]]) -> dict[str, Any]:
@@ -251,7 +267,7 @@ def run_level(args: argparse.Namespace, length: int, count_tokens: Callable[[str
     server_root = args.base_url.rsplit("/v1", 1)[0]
     per_session = length + OUTPUT_TOKENS + 40
     sessions_n = args.sessions or session_count(args.gpu_kv_tokens, per_session)
-    run_summaries, all_records, outputs = [], [], {}
+    run_summaries, all_records, outputs, turn1_outputs = [], [], {}, {}
     for run in range(1, args.runs + 1):
         seed = args.seed + run
         started = time.monotonic()
@@ -262,6 +278,7 @@ def run_level(args: argparse.Namespace, length: int, count_tokens: Callable[[str
             turn1 = chat_once(args.base_url, args.model, messages, args.timeout, args.cache_salt)
             if not turn1["success"]:
                 raise RuntimeError(f"turn 1 failed (L={length} run={run} session={index}): {turn1['error']}")
+            turn1_outputs[f"{run}:{index}"] = turn1["text"]
             sessions.append({"index": index, "messages": messages, "answer": turn1["text"],
                              "turn1_prompt_tokens": turn1["prompt_tokens"]})
         turn1_seconds = time.monotonic() - started
@@ -287,7 +304,8 @@ def run_level(args: argparse.Namespace, length: int, count_tokens: Callable[[str
         print(f"L={length} run {run}/{args.runs}: ttft p50 {run_summary['ttft_p50_seconds']:.3f}s "
               f"tier {run_summary['tier_hit_share']} gpu {run_summary['gpu_hit_share']}", flush=True)
     level = summarize_level(run_summaries, all_records)
-    level.update(length=length, sessions_per_run=sessions_n, requests=all_records, outputs=outputs)
+    level.update(length=length, sessions_per_run=sessions_n, requests=all_records, outputs=outputs,
+                 turn1_outputs=turn1_outputs)
     return level
 
 
@@ -315,11 +333,14 @@ def run_experiment(args: argparse.Namespace) -> Path:
 
 
 def compare_main(args: argparse.Namespace) -> int:
-    def load(path: Path) -> dict[int, dict[str, str]]:
+    def load(path: Path, field: str) -> dict[int, dict[str, str]]:
         report = json.loads(path.read_text())
-        return {level["length"]: level["outputs"] for level in report["levels"]}
-    reference, other = load(args.reference), load(args.other)
-    result = {str(length): compare_outputs(reference[length], other[length]) for length in sorted(set(reference) & set(other))}
+        return {level["length"]: level.get(field, {}) for level in report["levels"]}
+    result = {}
+    for field in ("turn1_outputs", "outputs"):  # turn 1 is a cold prefill in every arm: the sanity check
+        reference, other = load(args.reference, field), load(args.other, field)
+        result[field] = {str(length): compare_outputs(reference[length], other[length])
+                         for length in sorted(set(reference) & set(other))}
     print(json.dumps(result, indent=2))
     return 0
 

@@ -9,7 +9,7 @@ x-vllm: &vllm
   image: vllm/vllm-openai@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34
   ports:
     - "8010:8000"
-  shm_size: 2gb
+  shm_size: 4gb
   volumes:
     - huggingface-cache:/root/.cache/huggingface
     # Disk tier. KV_DISK_MOUNT is a host directory on the WSL ext4 disk or a volume name,
@@ -69,7 +69,7 @@ services:
       - --enable-prompt-tokens-details
       - --enable-prefix-caching
 
-  # A2: vLLM's built-in CPU offload (pinned host RAM), 4 GiB.
+  # A2: vLLM's built-in CPU offload (pinned host RAM), 3 GiB.
   a2:
     <<: *vllm
     container_name: llm-lab-kvoff-a2
@@ -93,9 +93,9 @@ services:
       - --kv-offloading-backend
       - native
       - --kv-offloading-size
-      - "4"
+      - "3"
 
-  # A3: LMCache in the vLLM process, CPU RAM tier only (4 GiB).
+  # A3: LMCache in the vLLM process, CPU RAM tier only (3 GiB).
   a3:
     <<: *vllm
     container_name: llm-lab-kvoff-a3
@@ -104,7 +104,7 @@ services:
       HF_HUB_OFFLINE: "1"
       LMCACHE_CHUNK_SIZE: "256"
       LMCACHE_LOCAL_CPU: "True"
-      LMCACHE_MAX_LOCAL_CPU_SIZE: "4"
+      LMCACHE_MAX_LOCAL_CPU_SIZE: "3"
     command:
       - --model
       - Qwen/Qwen2.5-7B-Instruct-AWQ
@@ -120,6 +120,35 @@ services:
       - "8"
       - --enable-prompt-tokens-details
       - --enable-prefix-caching
+      - --kv-transfer-config
+      - '{"kv_connector":"LMCacheConnectorV1","kv_role":"kv_both"}'
+
+  # A3n (diagnostic, not one of the five planned arms): A3 with GPU prefix caching switched off, to
+  # tell whether wrong answers after an LMCache load depend on the GPU's own prefix hits.
+  a3n:
+    <<: *vllm
+    container_name: llm-lab-kvoff-a3n
+    profiles: [a3n]
+    environment:
+      HF_HUB_OFFLINE: "1"
+      LMCACHE_CHUNK_SIZE: "256"
+      LMCACHE_LOCAL_CPU: "True"
+      LMCACHE_MAX_LOCAL_CPU_SIZE: "3"
+    command:
+      - --model
+      - Qwen/Qwen2.5-7B-Instruct-AWQ
+      - --served-model-name
+      - qwen2.5-7b-awq
+      - --quantization
+      - awq
+      - --max-model-len
+      - "4608"
+      - --kv-cache-memory-bytes
+      - "1073741824"
+      - --max-num-seqs
+      - "8"
+      - --enable-prompt-tokens-details
+      - --no-enable-prefix-caching
       - --kv-transfer-config
       - '{"kv_connector":"LMCacheConnectorV1","kv_role":"kv_both"}'
 
