@@ -1,0 +1,159 @@
+# KV-cache tier experiment (README: "Resumed sessions and KV-cache tiers"). One arm at a time:
+#   docker compose -f docker/compose.offload.yaml --profile a1 up -d a1
+# Same pinned image and model as docker/compose.yaml; that file is not changed. Every arm has the
+# same fixed 1 GiB GPU KV cache and --max-model-len, so only the cache policy differs.
+# Flags were read from `vllm serve --help=all` of the pinned image (0.32.0); LMCache 0.5.6 is in it.
+name: self-hosted-llm-lab
+
+x-vllm: &vllm
+  image: vllm/vllm-openai@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34
+  ports:
+    - "8010:8000"
+  shm_size: 2gb
+  volumes:
+    - huggingface-cache:/root/.cache/huggingface
+    # Disk tier. KV_DISK_MOUNT is a host directory on the WSL ext4 disk or a volume name,
+    # whichever scripts/kv-offload/preflight.py found to be a native filesystem.
+    - ${KV_DISK_MOUNT:-kv-disk}:/kv-disk
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: 1
+            capabilities: [gpu]
+
+services:
+  # A0: prefix caching off. Every resumed turn recomputes its whole prompt.
+  a0:
+    <<: *vllm
+    container_name: llm-lab-kvoff-a0
+    profiles: [a0]
+    environment: &offline
+      HF_HUB_OFFLINE: "1"
+    command:
+      - --model
+      - Qwen/Qwen2.5-7B-Instruct-AWQ
+      - --served-model-name
+      - qwen2.5-7b-awq
+      - --quantization
+      - awq
+      - --max-model-len
+      - "4608"
+      - --kv-cache-memory-bytes
+      - "1073741824"
+      - --max-num-seqs
+      - "8"
+      - --enable-prompt-tokens-details
+      - --no-enable-prefix-caching
+
+  # A1: prefix caching on, GPU memory only.
+  a1:
+    <<: *vllm
+    container_name: llm-lab-kvoff-a1
+    profiles: [a1]
+    environment: *offline
+    command:
+      - --model
+      - Qwen/Qwen2.5-7B-Instruct-AWQ
+      - --served-model-name
+      - qwen2.5-7b-awq
+      - --quantization
+      - awq
+      - --max-model-len
+      - "4608"
+      - --kv-cache-memory-bytes
+      - "1073741824"
+      - --max-num-seqs
+      - "8"
+      - --enable-prompt-tokens-details
+      - --enable-prefix-caching
+
+  # A2: vLLM's built-in CPU offload (pinned host RAM), 4 GiB.
+  a2:
+    <<: *vllm
+    container_name: llm-lab-kvoff-a2
+    profiles: [a2]
+    environment: *offline
+    command:
+      - --model
+      - Qwen/Qwen2.5-7B-Instruct-AWQ
+      - --served-model-name
+      - qwen2.5-7b-awq
+      - --quantization
+      - awq
+      - --max-model-len
+      - "4608"
+      - --kv-cache-memory-bytes
+      - "1073741824"
+      - --max-num-seqs
+      - "8"
+      - --enable-prompt-tokens-details
+      - --enable-prefix-caching
+      - --kv-offloading-backend
+      - native
+      - --kv-offloading-size
+      - "4"
+
+  # A3: LMCache in the vLLM process, CPU RAM tier only (4 GiB).
+  a3:
+    <<: *vllm
+    container_name: llm-lab-kvoff-a3
+    profiles: [a3]
+    environment:
+      HF_HUB_OFFLINE: "1"
+      LMCACHE_CHUNK_SIZE: "256"
+      LMCACHE_LOCAL_CPU: "True"
+      LMCACHE_MAX_LOCAL_CPU_SIZE: "4"
+    command:
+      - --model
+      - Qwen/Qwen2.5-7B-Instruct-AWQ
+      - --served-model-name
+      - qwen2.5-7b-awq
+      - --quantization
+      - awq
+      - --max-model-len
+      - "4608"
+      - --kv-cache-memory-bytes
+      - "1073741824"
+      - --max-num-seqs
+      - "8"
+      - --enable-prompt-tokens-details
+      - --enable-prefix-caching
+      - --kv-transfer-config
+      - '{"kv_connector":"LMCacheConnectorV1","kv_role":"kv_both"}'
+
+  # A4: LMCache with a local disk tier. The CPU buffer is kept small so that the resumed
+  # sessions have to come from disk; its size is part of the recorded configuration.
+  a4:
+    <<: *vllm
+    container_name: llm-lab-kvoff-a4
+    profiles: [a4]
+    environment:
+      HF_HUB_OFFLINE: "1"
+      LMCACHE_CHUNK_SIZE: "256"
+      LMCACHE_LOCAL_CPU: "True"
+      LMCACHE_MAX_LOCAL_CPU_SIZE: "0.5"
+      LMCACHE_LOCAL_DISK: "file:///kv-disk/"
+      LMCACHE_MAX_LOCAL_DISK_SIZE: "8"
+    command:
+      - --model
+      - Qwen/Qwen2.5-7B-Instruct-AWQ
+      - --served-model-name
+      - qwen2.5-7b-awq
+      - --quantization
+      - awq
+      - --max-model-len
+      - "4608"
+      - --kv-cache-memory-bytes
+      - "1073741824"
+      - --max-num-seqs
+      - "8"
+      - --enable-prompt-tokens-details
+      - --enable-prefix-caching
+      - --kv-transfer-config
+      - '{"kv_connector":"LMCacheConnectorV1","kv_role":"kv_both"}'
+
+volumes:
+  huggingface-cache:
+  kv-disk:
