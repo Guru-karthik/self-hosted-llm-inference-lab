@@ -423,3 +423,9 @@ Data: `results/kv-offload/smoke/` (A1, A0, A2, A3, A4) and `results/kv-offload/s
 - `scripts/render-results.py`: three new generated tables (`kv-offload`, `kv-offload-security`, `kv-offload-breakeven`), all computed from `results/kv-offload/`; test added in `benchmark/tests/test_render.py`. README section "Resumed sessions and KV-cache tiers", report section 4.8 and the "Measured and not measured" row, repo-map row, intro lines, Limitations and "What I did not do" entries, Makefile targets (`kv-offload-preflight`, `kv-offload-arm`, `kv-offload-security`, `kv-offload-manifest`, new only).
 - `scripts/kv-offload/make-manifest.py` wrote `results/kv-offload/manifest.json` (versions, flags and LMCache environment per arm, seeds, tier sizes, checksums of the result files).
 - Caveats written into the README and report: A3/A4 answers differ from A0; A4 is not a cold-disk measurement (page cache not droppable without sudo); the B-vs-A salt result for LMCache is from 20 pairs of one length.
+
+### Cleanup (2026-12-05)
+
+- k3s `llm-inference/vllm` scaled back to 1; `kubectl rollout status` reported it successfully rolled out (Ready).
+- `~/kv-offload-disk` emptied with a throwaway container (no sudo); the empty folder remains (it is a plain directory in the home folder, remove it with `rmdir` if not wanted). Arm containers `llm-lab-kvoff-*` removed; Docker volume `self-hosted-llm-lab_kv-disk` removed.
+- Still on the machine from this experiment: the folder `~/kv-offload-disk` (empty) and the image layers of the pinned vLLM image (already used by the lab). Older leftovers are unchanged: Docker volumes `lab-cold-empty-cache` and `lab-cold-empty-cache-2`, the tenant PVCs, the Slurm services and the Apptainer files.
