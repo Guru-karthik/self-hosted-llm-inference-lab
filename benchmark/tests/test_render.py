@@ -36,3 +36,10 @@ def test_committed_tables_match_the_result_files(path):
 def test_report_blocks_name_their_source_files():
     assert render_results.block("sharing", True).endswith("results/sharing/b_with_a/`")
     assert "Source:" not in render_results.block("sharing", False)
+
+
+def test_kv_offload_tables_come_from_result_files():
+    for name in ("kv-offload", "kv-offload-security", "kv-offload-breakeven"):
+        assert render_results.TABLES[name]().count("\n") >= 3
+    assert "A0 prefix cache off" in render_results.TABLES["kv-offload"]()
+    assert render_results.differing({"a": "x", "b": "y"}, {"a": "x", "b": "z"}) == 1

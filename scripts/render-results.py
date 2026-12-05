@@ -123,8 +123,80 @@ def slurm_array() -> str:
     return table(["Concurrency", "TTFT p50 (s), min to max of 3", "Tok/s p50", "E2E p50 (s)"], rows)
 
 
+KV_ARMS = [("a0", "A0 prefix cache off"), ("a1", "A1 GPU prefix cache only"), ("a2", "A2 vLLM built-in CPU offload"),
+           ("a3", "A3 LMCache, CPU RAM"), ("a4", "A4 LMCache, local disk")]
+
+
+def one_file(pattern: str) -> dict:
+    paths = sorted(RESULTS.glob(pattern))
+    if len(paths) != 1:
+        raise ValueError(f"expected exactly one file for {pattern}, found {len(paths)}")
+    return json.loads(paths[0].read_text())
+
+
+def kv_levels() -> dict[str, dict[int, dict]]:
+    return {arm: {level["length"]: level for level in one_file(f"kv-offload/{arm}/session_*.json")["levels"]}
+            for arm, _ in KV_ARMS}
+
+
+def differing(reference: dict[str, str], other: dict[str, str]) -> int:
+    return sum(1 for key in reference if other.get(key) != reference[key])
+
+
+def kv_offload() -> str:
+    arms = kv_levels()
+    rows = []
+    for arm, name in KV_ARMS:
+        for length, level in sorted(arms[arm].items()):
+            across, hits = level["across_runs"], level["ttft_by_hit_type"]
+            total = sum(h["n"] for h in hits.values())
+            reference = arms["a0"][length]
+            first = "reference" if arm == "a0" else f"{differing(reference['turn1_outputs'], level['turn1_outputs'])}/{total}"
+            resumed = "reference" if arm == "a0" else f"{differing(reference['outputs'], level['outputs'])}/{total}"
+            rows.append([name, str(length), f"{hits['tier_hit']['n']}/{total}", f"{across['tier_hit_share']['mean']:.2f}",
+                         f"{across['gpu_hit_share']['mean']:.2f}", interval(level, "ttft_p50_seconds", 3),
+                         interval(level, "e2e_p50_seconds", 3), first, resumed])
+    return table(["Arm", "Context (tokens)", "Resumed turns served from a tier", "Prompt tokens from tier", "Prompt tokens from GPU cache",
+                  "Resumed-turn TTFT p50 (s), mean ± 95% CI of 5 runs", "E2E p50 (s)",
+                  "Turn-1 answers differing from A0", "Resumed answers differing from A0"], rows)
+
+
+def kv_offload_security() -> str:
+    cases = {"nosalt": "no salt", "salt": "different salt per tenant"}
+    rows = []
+    for arm, name in KV_ARMS[1:4]:
+        data = one_file(f"kv-offload/security/{arm}/tenant_timing_*.json")
+        for case in data["cases"]:
+            s = case["summary"]
+            where = "GPU cache" if case["where_prompt_can_be"] == "gpu" else "tier only (GPU cache flushed)"
+            rows.append([name, cases[case["salt"]], where, f"{s['cross_tenant_cache_hits']}/{s['pairs']}",
+                         f"{s['ttft_shared_p50']:.3f}", f"{s['ttft_fresh_p50']:.3f}",
+                         str(sum(v for k, v in s["same_tenant_hit_types"].items() if k != "miss")) + f"/{s['pairs']}"])
+    return table(["Arm", "cache_salt", "Where tenant A's prompt can be", "Tenant B hit A's prompt",
+                  "B, same prompt, TTFT p50 (s)", "B, new prompt, TTFT p50 (s)", "A's own repeat hit"], rows)
+
+
+def kv_breakeven() -> str:
+    preflight = json.loads((RESULTS / "kv-offload" / "preflight.json").read_text())
+    per_token = preflight["model_kv"]["bytes_per_token"]
+    arms = kv_levels()
+    rows = []
+    for length in sorted(arms["a0"]):
+        size = per_token * length
+        recompute = arms["a0"][length]["across_runs"]["ttft_p50_seconds"]["mean"]
+        cells = [str(length), f"{size / 2**20:.0f}", f"{recompute:.3f}", f"{size / recompute / 1e6:.0f}"]
+        for arm in ("a2", "a3", "a4"):
+            ttft = arms[arm][length]["across_runs"]["ttft_p50_seconds"]["mean"]
+            cells += [f"{ttft:.3f}", f"{size / ttft / 1e6:.0f}"]
+        rows.append(cells)
+    return table(["Context (tokens)", "KV bytes per session (MiB)", "Recompute TTFT (A0, s)", "Break-even reload rate (MB/s)",
+                  "A2 TTFT (s)", "A2 bytes/TTFT (MB/s)", "A3 TTFT (s)", "A3 bytes/TTFT (MB/s)",
+                  "A4 TTFT (s)", "A4 bytes/TTFT (MB/s)"], rows)
+
+
 TABLES = {"single-runs": single_runs, "startup": startup, "sharing": sharing,
-          "repeated-runs": repeated_runs, "slurm-array": slurm_array}
+          "repeated-runs": repeated_runs, "slurm-array": slurm_array,
+          "kv-offload": kv_offload, "kv-offload-security": kv_offload_security, "kv-offload-breakeven": kv_breakeven}
 
 
 SOURCES = {
@@ -134,11 +206,14 @@ SOURCES = {
     "sharing": "results/sharing/a_alone/, results/sharing/a_with_b/, results/sharing/b_with_a/",
     "repeated-runs": "results/phase3/vllm/, results/phase3/ollama-default/, results/phase3/ollama-tuned/",
     "slurm-array": "results/slurm/bench/",
+    "kv-offload": "results/kv-offload/a0/ to a4/ (one session_*.json each)",
+    "kv-offload-security": "results/kv-offload/security/a1/, a2/, a3/ (tenant_timing_*.json)",
+    "kv-offload-breakeven": "results/kv-offload/a0/ to a4/ and results/kv-offload/preflight.json (bytes per token)",
 }
 # Document -> (tables it contains, whether each table is followed by its source files).
 TARGETS = {
     "README.md": (list(TABLES), False),
-    "docs/report.md": (["repeated-runs", "startup", "sharing"], True),
+    "docs/report.md": (["repeated-runs", "startup", "sharing", "kv-offload", "kv-offload-security", "kv-offload-breakeven"], True),
 }
 
 
