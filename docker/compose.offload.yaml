@@ -269,8 +269,6 @@ services:
       - --kv-transfer-config
       - '{"kv_connector":"LMCacheConnectorV1","kv_role":"kv_both"}'
 
-
-
   # A4: LMCache with a local disk tier. The CPU buffer is kept small so that the resumed
   # sessions have to come from disk; its size is part of the recorded configuration.
   a4:

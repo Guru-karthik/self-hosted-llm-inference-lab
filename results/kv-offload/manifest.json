@@ -1,0 +1,260 @@
+{
+  "experiment": "Do KV-cache tiers (host RAM, local disk) make resumed multi-turn sessions faster than recomputing them?",
+  "note": "A scaled-down relative of a tiered KV store idea; not an implementation of one.",
+  "image": "vllm/vllm-openai@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34",
+  "versions": "0.32.0 0.5.6",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti, 16303 MiB, 1000 MiB, 610.88",
+  "model": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+  "kv_bytes_per_token": 57344,
+  "fixed_gpu_kv_cache_bytes": 1073741824,
+  "disk_tier_path": "/home/thanu/kv-offload-disk",
+  "seeds": "seed 1000 + run number 1 to 5, identical in every arm",
+  "tier_sizes": {
+    "a2": "3 GiB (--kv-offloading-size 3)",
+    "a3": "3 GiB (LMCACHE_MAX_LOCAL_CPU_SIZE)",
+    "a4": "0.5 GiB CPU buffer + 8 GiB disk (LMCACHE_MAX_LOCAL_DISK_SIZE)"
+  },
+  "arms": {
+    "a0": {
+      "result_file": "results/kv-offload/a0/session_20261205T162547Z.json",
+      "sha256": "f3f8bfb863037e4aacff0d778a21af86ef9a6887dd4d8bc783738c1411461b99",
+      "server_flags": [
+        "--model",
+        "Qwen/Qwen2.5-7B-Instruct-AWQ",
+        "--served-model-name",
+        "qwen2.5-7b-awq",
+        "--quantization",
+        "awq",
+        "--max-model-len",
+        "4608",
+        "--kv-cache-memory-bytes",
+        "1073741824",
+        "--max-num-seqs",
+        "8",
+        "--enable-prompt-tokens-details",
+        "--no-enable-prefix-caching"
+      ],
+      "lmcache_environment": [],
+      "gpu_kv_tokens": 18720,
+      "seconds_to_healthy": 178,
+      "peak_vram_mib": 8342,
+      "settings": {
+        "lengths": [
+          1024,
+          2048,
+          4096
+        ],
+        "runs": 5,
+        "seed": 1000,
+        "sessions_override": 0,
+        "gpu_kv_tokens": 18720,
+        "output_tokens": 64,
+        "cache_salt_used": false
+      },
+      "sessions_per_run": {
+        "1024": 34,
+        "2048": 18,
+        "4096": 9
+      },
+      "started_utc": "2026-12-05T16:25:47.653191+00:00"
+    },
+    "a1": {
+      "result_file": "results/kv-offload/a1/session_20261205T163240Z.json",
+      "sha256": "2fdf0a533a1add170b44c3a77187885a7f9c37efb6ad82b9166062f6664a1e31",
+      "server_flags": [
+        "--model",
+        "Qwen/Qwen2.5-7B-Instruct-AWQ",
+        "--served-model-name",
+        "qwen2.5-7b-awq",
+        "--quantization",
+        "awq",
+        "--max-model-len",
+        "4608",
+        "--kv-cache-memory-bytes",
+        "1073741824",
+        "--max-num-seqs",
+        "8",
+        "--enable-prompt-tokens-details",
+        "--enable-prefix-caching"
+      ],
+      "lmcache_environment": [],
+      "gpu_kv_tokens": 18720,
+      "seconds_to_healthy": 36,
+      "peak_vram_mib": 8403,
+      "settings": {
+        "lengths": [
+          1024,
+          2048,
+          4096
+        ],
+        "runs": 5,
+        "seed": 1000,
+        "sessions_override": 0,
+        "gpu_kv_tokens": 18720,
+        "output_tokens": 64,
+        "cache_salt_used": false
+      },
+      "sessions_per_run": {
+        "1024": 34,
+        "2048": 18,
+        "4096": 9
+      },
+      "started_utc": "2026-12-05T16:32:40.741679+00:00"
+    },
+    "a2": {
+      "result_file": "results/kv-offload/a2/session_20261205T163932Z.json",
+      "sha256": "a343eec352d743a4ed573da19ba1f2b9bfb5ca30a4b60d4612037e85ca1af6b7",
+      "server_flags": [
+        "--model",
+        "Qwen/Qwen2.5-7B-Instruct-AWQ",
+        "--served-model-name",
+        "qwen2.5-7b-awq",
+        "--quantization",
+        "awq",
+        "--max-model-len",
+        "4608",
+        "--kv-cache-memory-bytes",
+        "1073741824",
+        "--max-num-seqs",
+        "8",
+        "--enable-prompt-tokens-details",
+        "--enable-prefix-caching",
+        "--kv-offloading-backend",
+        "native",
+        "--kv-offloading-size",
+        "3"
+      ],
+      "lmcache_environment": [],
+      "gpu_kv_tokens": 18720,
+      "seconds_to_healthy": 42,
+      "peak_vram_mib": 8380,
+      "settings": {
+        "lengths": [
+          1024,
+          2048,
+          4096
+        ],
+        "runs": 5,
+        "seed": 1000,
+        "sessions_override": 0,
+        "gpu_kv_tokens": 18720,
+        "output_tokens": 64,
+        "cache_salt_used": false
+      },
+      "sessions_per_run": {
+        "1024": 34,
+        "2048": 18,
+        "4096": 9
+      },
+      "started_utc": "2026-12-05T16:39:32.779239+00:00"
+    },
+    "a3": {
+      "result_file": "results/kv-offload/a3/session_20261205T164659Z.json",
+      "sha256": "c6ba4e76eec47b78c244598a64a3ee423e910cdc3516a2787af5a613b6f0a5de",
+      "server_flags": [
+        "--model",
+        "Qwen/Qwen2.5-7B-Instruct-AWQ",
+        "--served-model-name",
+        "qwen2.5-7b-awq",
+        "--quantization",
+        "awq",
+        "--max-model-len",
+        "4608",
+        "--kv-cache-memory-bytes",
+        "1073741824",
+        "--max-num-seqs",
+        "8",
+        "--enable-prompt-tokens-details",
+        "--enable-prefix-caching",
+        "--kv-transfer-config",
+        "{\"kv_connector\":\"LMCacheConnectorV1\",\"kv_role\":\"kv_both\"}"
+      ],
+      "lmcache_environment": [
+        "LMCACHE_CHUNK_SIZE=256",
+        "LMCACHE_LOCAL_CPU=True",
+        "LMCACHE_MAX_LOCAL_CPU_SIZE=3"
+      ],
+      "gpu_kv_tokens": 18720,
+      "seconds_to_healthy": 77,
+      "peak_vram_mib": 8439,
+      "settings": {
+        "lengths": [
+          1024,
+          2048,
+          4096
+        ],
+        "runs": 5,
+        "seed": 1000,
+        "sessions_override": 0,
+        "gpu_kv_tokens": 18720,
+        "output_tokens": 64,
+        "cache_salt_used": false
+      },
+      "sessions_per_run": {
+        "1024": 34,
+        "2048": 18,
+        "4096": 9
+      },
+      "started_utc": "2026-12-05T16:46:59.252893+00:00"
+    },
+    "a4": {
+      "result_file": "results/kv-offload/a4/session_20261205T165406Z.json",
+      "sha256": "9f7521cb71b5ea26ae68022425a160bb84e7fc8356e98bdc4773256d96445063",
+      "server_flags": [
+        "--model",
+        "Qwen/Qwen2.5-7B-Instruct-AWQ",
+        "--served-model-name",
+        "qwen2.5-7b-awq",
+        "--quantization",
+        "awq",
+        "--max-model-len",
+        "4608",
+        "--kv-cache-memory-bytes",
+        "1073741824",
+        "--max-num-seqs",
+        "8",
+        "--enable-prompt-tokens-details",
+        "--enable-prefix-caching",
+        "--kv-transfer-config",
+        "{\"kv_connector\":\"LMCacheConnectorV1\",\"kv_role\":\"kv_both\"}"
+      ],
+      "lmcache_environment": [
+        "LMCACHE_LOCAL_CPU=True",
+        "LMCACHE_MAX_LOCAL_CPU_SIZE=0.5",
+        "LMCACHE_LOCAL_DISK=file:///kv-disk/",
+        "LMCACHE_MAX_LOCAL_DISK_SIZE=8",
+        "LMCACHE_CHUNK_SIZE=256"
+      ],
+      "gpu_kv_tokens": 18720,
+      "seconds_to_healthy": 125,
+      "peak_vram_mib": 8282,
+      "settings": {
+        "lengths": [
+          1024,
+          2048,
+          4096
+        ],
+        "runs": 5,
+        "seed": 1000,
+        "sessions_override": 0,
+        "gpu_kv_tokens": 18720,
+        "output_tokens": 64,
+        "cache_salt_used": false
+      },
+      "sessions_per_run": {
+        "1024": 34,
+        "2048": 18,
+        "4096": 9
+      },
+      "started_utc": "2026-12-05T16:54:06.583942+00:00"
+    }
+  },
+  "security_files_sha256": {
+    "results/kv-offload/security/a1/tenant_timing_20261205T171935Z.json": "1c6a03581b067b25543a1661d7369c05c2380d2a8275a374fa885cec3b2cbe7c",
+    "results/kv-offload/security/a2/tenant_timing_20261205T172614Z.json": "962d02fee3ec200d2d6954fcfe8c0d402793b95ad48e3740535e95c9b4b7c405",
+    "results/kv-offload/security/a3/tenant_timing_20261205T173805Z.json": "bb56aad5902b63cb3e4ba74c9b25c05b59ad3ebf3555687082abf784e1f2dc54",
+    "results/kv-offload/security/storage-facts.json": "c6c519e721074474885c21032489eae55b1ae31a9ae55ad834e166e16aa5638c"
+  },
+  "diagnostic_files": "results/kv-offload/smoke*/ (smoke runs and LMCache diagnosis d1 to d4; not part of any table)",
+  "storage_facts": "results/kv-offload/security/storage-facts.json"
+}
