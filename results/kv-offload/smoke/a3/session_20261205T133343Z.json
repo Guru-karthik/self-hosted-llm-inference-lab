@@ -1,0 +1,1097 @@
+{
+  "arm": "a3",
+  "generated_at_utc": "2026-12-05T13:33:43.872701+00:00",
+  "base_url": "http://localhost:8010/v1",
+  "model": "qwen2.5-7b-awq",
+  "gpu_devices": [
+    {
+      "name": "NVIDIA GeForce RTX 5070 Ti",
+      "memory_total": "16303 MiB",
+      "driver_version": "610.88"
+    }
+  ],
+  "peak_vram_mib": 8049,
+  "settings": {
+    "lengths": [
+      1024,
+      4096
+    ],
+    "runs": 1,
+    "seed": 1000,
+    "sessions_override": 0,
+    "gpu_kv_tokens": 18720,
+    "output_tokens": 64,
+    "cache_salt_used": false
+  },
+  "levels": [
+    {
+      "runs": 1,
+      "run_summaries": [
+        {
+          "requests": 34,
+          "ok": 34,
+          "ttft_p50_seconds": 0.03683505799926934,
+          "ttft_p95_seconds": 0.04780830000163405,
+          "e2e_p50_seconds": 0.181080058498992,
+          "source_tokens": {
+            "local_compute": 2535.0,
+            "local_cache_hit": 6864.0,
+            "external_kv_transfer": 28224.0
+          },
+          "requests_with_tier_hit": 28,
+          "tier_hit_share": 0.750179411530181,
+          "gpu_hit_share": 0.18244159157961884,
+          "recomputed_share": 0.06737899689020015,
+          "run": 1,
+          "seed": 1001,
+          "sessions": 34,
+          "turn1_seconds": 21.415276660998643,
+          "capacity_exceeded_by": 2.0487179487179485
+        }
+      ],
+      "across_runs": {
+        "ttft_p50_seconds": {
+          "n": 1,
+          "mean": 0.03683505799926934,
+          "std": null,
+          "ci95_low": null,
+          "ci95_high": null
+        },
+        "e2e_p50_seconds": {
+          "n": 1,
+          "mean": 0.181080058498992,
+          "std": null,
+          "ci95_low": null,
+          "ci95_high": null
+        },
+        "tier_hit_share": {
+          "n": 1,
+          "mean": 0.750179411530181,
+          "std": null,
+          "ci95_low": null,
+          "ci95_high": null
+        },
+        "gpu_hit_share": {
+          "n": 1,
+          "mean": 0.18244159157961884,
+          "std": null,
+          "ci95_low": null,
+          "ci95_high": null
+        },
+        "recomputed_share": {
+          "n": 1,
+          "mean": 0.06737899689020015,
+          "std": null,
+          "ci95_low": null,
+          "ci95_high": null
+        }
+      },
+      "ttft_by_hit_type": {
+        "tier_hit": {
+          "n": 28,
+          "ttft_p50_seconds": 0.03764019200025359
+        },
+        "gpu_hit_only": {
+          "n": 6,
+          "ttft_p50_seconds": 0.02810543100167706
+        },
+        "miss": {
+          "n": 0,
+          "ttft_p50_seconds": null
+        }
+      },
+      "length": 1024,
+      "sessions_per_run": 34,
+      "requests": [
+        {
+          "ttft_seconds": 0.024434397000732133,
+          "text": "I would first check for any clear topic or main idea in the passage to understand its context and focus.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 22,
+          "cached_tokens": 1072,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.16883053499987,
+          "length": 1024,
+          "run": 1,
+          "session": 27,
+          "position": 0,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 37.0,
+            "local_cache_hit": 1072.0,
+            "external_kv_transfer": 0.0
+          }
+        },
+        {
+          "ttft_seconds": 0.03243504299825872,
+          "text": "I would first check if the passage has any discernible pattern or specific words that might indicate its intended meaning or structure.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 25,
+          "cached_tokens": 1072,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.19323651000013342,
+          "length": 1024,
+          "run": 1,
+          "session": 19,
+          "position": 1,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 37.0,
+            "local_cache_hit": 1072.0,
+            "external_kv_transfer": 0.0
+          }
+        },
+        {
+          "ttft_seconds": 0.025928863000444835,
+          "text": "I would first check if the input text is properly formatted and contains any obvious errors or inconsistencies.",
+          "prompt_tokens": 1086,
+          "completion_tokens": 20,
+          "cached_tokens": 1056,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.1533654699996987,
+          "length": 1024,
+          "run": 1,
+          "session": 26,
+          "position": 2,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 30.0,
+            "local_cache_hit": 1056.0,
+            "external_kv_transfer": 0.0
+          }
+        },
+        {
+          "ttft_seconds": 0.023655245997360907,
+          "text": "I would first check the coherence and structure of the passage to understand its intended meaning.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 18,
+          "cached_tokens": 1072,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.13825123099741177,
+          "length": 1024,
+          "run": 1,
+          "session": 30,
+          "position": 3,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 37.0,
+            "local_cache_hit": 1072.0,
+            "external_kv_transfer": 0.0
+          }
+        },
+        {
+          "ttft_seconds": 0.030281999002909288,
+          "text": "I would first check for any coherent sentences or key phrases that could provide context or a starting point for understanding the passage.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 25,
+          "cached_tokens": 1072,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.19276594300026773,
+          "length": 1024,
+          "run": 1,
+          "session": 21,
+          "position": 4,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 37.0,
+            "local_cache_hit": 1072.0,
+            "external_kv_transfer": 0.0
+          }
+        },
+        {
+          "ttft_seconds": 0.043364208002458327,
+          "text": "I would first check for any discernible patterns or coherent phrases within the text to determine if there is any meaningful content.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 25,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.20593311000266112,
+          "length": 1024,
+          "run": 1,
+          "session": 7,
+          "position": 5,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.0371506750016124,
+          "text": "I would first check if the text contains any clear instructions or topics to ensure there is something specific to address or focus.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 25,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.19776436000029207,
+          "length": 1024,
+          "run": 1,
+          "session": 4,
+          "position": 6,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.039980116998776793,
+          "text": "I would first check the coherence and structure of the passage to understand its intended meaning and identify any clear themes or topics.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 25,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.20269973399990704,
+          "length": 1024,
+          "run": 1,
+          "session": 16,
+          "position": 7,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.048636516999977175,
+          "text": "I would first check for any coherent sentences or key phrases that might help understand the main idea of the in the in the passage.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 27,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.2193028459987545,
+          "length": 1024,
+          "run": 1,
+          "session": 2,
+          "position": 8,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.040809045000059996,
+          "text": "I would first check for any coherent sentences or key phrases that provide context or a clear subject to focus on.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 23,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.18918815199867822,
+          "length": 1024,
+          "run": 1,
+          "session": 8,
+          "position": 9,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.03292065099958563,
+          "text": "I would first check for any clear themes or repeated words/phrases in the passage to understand its main focus.",
+          "prompt_tokens": 1102,
+          "completion_tokens": 23,
+          "cached_tokens": 1072,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.17780970400053775,
+          "length": 1024,
+          "run": 1,
+          "session": 33,
+          "position": 10,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 30.0,
+            "local_cache_hit": 1072.0,
+            "external_kv_transfer": 0.0
+          }
+        },
+        {
+          "ttft_seconds": 0.0445692470020731,
+          "text": "I would first check the coherence and logical flow of the passage to understand its intended meaning.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 19,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.1614786810023361,
+          "length": 1024,
+          "run": 1,
+          "session": 9,
+          "position": 11,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.0420659510018595,
+          "text": "I would first check the coherence and logical flow of the passage to understand its main themes or intentions.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 21,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.17641223100144998,
+          "length": 1024,
+          "run": 1,
+          "session": 10,
+          "position": 12,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.037854406000406016,
+          "text": "I would first check for any clear themes or repeated words in the text to understand its potential meaning.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 21,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.17161508299977868,
+          "length": 1024,
+          "run": 1,
+          "session": 14,
+          "position": 13,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.03273515800174209,
+          "text": "I would first check the coherence and structure of the passage to understand its intended meaning and identify any clear instructions or main points.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 26,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.20192913099890575,
+          "length": 1024,
+          "run": 1,
+          "session": 24,
+          "position": 14,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.03589677499985555,
+          "text": "I would first check for any coherent sentences or logical flow in the passage to understand the intended message meaning.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 22,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.1810577629985346,
+          "length": 1024,
+          "run": 1,
+          "session": 15,
+          "position": 15,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.045858567998948274,
+          "text": "I would first check for any coherent themes or repeated keywords to understand the core message of the passageless text.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 23,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.19789771399882738,
+          "length": 1024,
+          "run": 1,
+          "session": 0,
+          "position": 16,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.046550143997592386,
+          "text": "I would first check if there are any specific instructions or themes within the passage that might give context to the various phrases and ideas.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 27,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.21245735000047716,
+          "length": 1024,
+          "run": 1,
+          "session": 1,
+          "position": 17,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.02826722900135792,
+          "text": "I would first check if the passage contains any recognizable words or patterns that could help in understanding its intended meaning.",
+          "prompt_tokens": 1087,
+          "completion_tokens": 23,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.17587582600026508,
+          "length": 1024,
+          "run": 1,
+          "session": 6,
+          "position": 18,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 63.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.039177553000627086,
+          "text": "I would first check the coherence and structure of the passage to determine if it is written in a meaningful language.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 23,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.18533713500073645,
+          "length": 1024,
+          "run": 1,
+          "session": 22,
+          "position": 19,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.035738260001380695,
+          "text": "I would first check if the input text is properly formatted and coherent to understand its intent.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 19,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.15732912400198984,
+          "length": 1024,
+          "run": 1,
+          "session": 29,
+          "position": 20,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.03637545600213343,
+          "text": "I would check the coherence and structure of the passage first to understand its intended meaning and identify any clear instructions or main points.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 26,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.20579387900215806,
+          "length": 1024,
+          "run": 1,
+          "session": 20,
+          "position": 21,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.027284546002192656,
+          "text": "The passage appears to be a random string of words without any coherent meaning, making it impossible to summarize coherently in one sentence.",
+          "prompt_tokens": 1084,
+          "completion_tokens": 28,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.21072050200018566,
+          "length": 1024,
+          "run": 1,
+          "session": 18,
+          "position": 22,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 60.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.04780830000163405,
+          "text": "I would check if the text is intentionally constructed in a non-English language or if there might be a specific encoding or format issue that needs addressing.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 31,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.24434821700197062,
+          "length": 1024,
+          "run": 1,
+          "session": 11,
+          "position": 23,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.043138967997947475,
+          "text": "I would first check the coherence and logical flow of the passage to understand its intended meaning.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 19,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.16442920199915534,
+          "length": 1024,
+          "run": 1,
+          "session": 23,
+          "position": 24,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.03667428100015968,
+          "text": "I would first check for any coherent phrases or keywords that might indicate the main topic or purpose of the text.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 23,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.1838846820028266,
+          "length": 1024,
+          "run": 1,
+          "session": 13,
+          "position": 25,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.044569689001946244,
+          "text": "I would first check for any coherent themes or repeated keywords to understand its potential meaning and structure.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 20,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.16838332100087428,
+          "length": 1024,
+          "run": 1,
+          "session": 31,
+          "position": 26,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.03462190000209375,
+          "text": "I would first check for any clear themes or coherent sentences in the passage to better understand its intended meaning.",
+          "prompt_tokens": 1106,
+          "completion_tokens": 22,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.17599477600015234,
+          "length": 1024,
+          "run": 1,
+          "session": 25,
+          "position": 27,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 82.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.03375313500146149,
+          "text": "I would first check the coherence and logical flow of the passage to understand its intended meaning.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 19,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.15503807099958067,
+          "length": 1024,
+          "run": 1,
+          "session": 32,
+          "position": 28,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.03742597800010117,
+          "text": "I would first check for any clear themes or repeated words/phrases in the text to gain a better understanding of its structure and meaning.",
+          "prompt_tokens": 1106,
+          "completion_tokens": 28,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.21791425599803915,
+          "length": 1024,
+          "run": 1,
+          "session": 28,
+          "position": 29,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 82.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.043675468001310946,
+          "text": "I would first check for any coherent phrases or keywords that might provide context or a clear subject.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 20,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.16837109100015368,
+          "length": 1024,
+          "run": 1,
+          "session": 17,
+          "position": 30,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.036995834998378996,
+          "text": "I would check the connectivity and status of the network interfaces first.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 14,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.12398965199827217,
+          "length": 1024,
+          "run": 1,
+          "session": 5,
+          "position": 31,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.03280798899868387,
+          "text": "I would first check for any coherent phrases or keywords that might indicate the main topic or purpose of the text.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 23,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.1811023539994494,
+          "length": 1024,
+          "run": 1,
+          "session": 12,
+          "position": 32,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        },
+        {
+          "ttft_seconds": 0.034469554000679636,
+          "text": "I would first check for any coherent themes or main ideas in the passage to understand its overall context.",
+          "prompt_tokens": 1109,
+          "completion_tokens": 21,
+          "cached_tokens": 1024,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.17134939400057192,
+          "length": 1024,
+          "run": 1,
+          "session": 3,
+          "position": 33,
+          "turn1_prompt_tokens": 1024,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 1008.0
+          }
+        }
+      ],
+      "outputs": {
+        "1:27": "I would first check for any clear topic or main idea in the passage to understand its context and focus.",
+        "1:19": "I would first check if the passage has any discernible pattern or specific words that might indicate its intended meaning or structure.",
+        "1:26": "I would first check if the input text is properly formatted and contains any obvious errors or inconsistencies.",
+        "1:30": "I would first check the coherence and structure of the passage to understand its intended meaning.",
+        "1:21": "I would first check for any coherent sentences or key phrases that could provide context or a starting point for understanding the passage.",
+        "1:7": "I would first check for any discernible patterns or coherent phrases within the text to determine if there is any meaningful content.",
+        "1:4": "I would first check if the text contains any clear instructions or topics to ensure there is something specific to address or focus.",
+        "1:16": "I would first check the coherence and structure of the passage to understand its intended meaning and identify any clear themes or topics.",
+        "1:2": "I would first check for any coherent sentences or key phrases that might help understand the main idea of the in the in the passage.",
+        "1:8": "I would first check for any coherent sentences or key phrases that provide context or a clear subject to focus on.",
+        "1:33": "I would first check for any clear themes or repeated words/phrases in the passage to understand its main focus.",
+        "1:9": "I would first check the coherence and logical flow of the passage to understand its intended meaning.",
+        "1:10": "I would first check the coherence and logical flow of the passage to understand its main themes or intentions.",
+        "1:14": "I would first check for any clear themes or repeated words in the text to understand its potential meaning.",
+        "1:24": "I would first check the coherence and structure of the passage to understand its intended meaning and identify any clear instructions or main points.",
+        "1:15": "I would first check for any coherent sentences or logical flow in the passage to understand the intended message meaning.",
+        "1:0": "I would first check for any coherent themes or repeated keywords to understand the core message of the passageless text.",
+        "1:1": "I would first check if there are any specific instructions or themes within the passage that might give context to the various phrases and ideas.",
+        "1:6": "I would first check if the passage contains any recognizable words or patterns that could help in understanding its intended meaning.",
+        "1:22": "I would first check the coherence and structure of the passage to determine if it is written in a meaningful language.",
+        "1:29": "I would first check if the input text is properly formatted and coherent to understand its intent.",
+        "1:20": "I would check the coherence and structure of the passage first to understand its intended meaning and identify any clear instructions or main points.",
+        "1:18": "The passage appears to be a random string of words without any coherent meaning, making it impossible to summarize coherently in one sentence.",
+        "1:11": "I would check if the text is intentionally constructed in a non-English language or if there might be a specific encoding or format issue that needs addressing.",
+        "1:23": "I would first check the coherence and logical flow of the passage to understand its intended meaning.",
+        "1:13": "I would first check for any coherent phrases or keywords that might indicate the main topic or purpose of the text.",
+        "1:31": "I would first check for any coherent themes or repeated keywords to understand its potential meaning and structure.",
+        "1:25": "I would first check for any clear themes or coherent sentences in the passage to better understand its intended meaning.",
+        "1:32": "I would first check the coherence and logical flow of the passage to understand its intended meaning.",
+        "1:28": "I would first check for any clear themes or repeated words/phrases in the text to gain a better understanding of its structure and meaning.",
+        "1:17": "I would first check for any coherent phrases or keywords that might provide context or a clear subject.",
+        "1:5": "I would check the connectivity and status of the network interfaces first.",
+        "1:12": "I would first check for any coherent phrases or keywords that might indicate the main topic or purpose of the text.",
+        "1:3": "I would first check for any coherent themes or main ideas in the passage to understand its overall context."
+      }
+    },
+    {
+      "runs": 1,
+      "run_summaries": [
+        {
+          "requests": 9,
+          "ok": 9,
+          "ttft_p50_seconds": 0.04536805799943977,
+          "ttft_p95_seconds": 0.05225889800203731,
+          "e2e_p50_seconds": 0.18862692499897094,
+          "source_tokens": {
+            "local_compute": 617.0,
+            "local_cache_hit": 2256.0,
+            "external_kv_transfer": 34608.0
+          },
+          "requests_with_tier_hit": 9,
+          "tier_hit_share": 0.9233478295669806,
+          "gpu_hit_share": 0.06019049651823591,
+          "recomputed_share": 0.01646167391478349,
+          "run": 1,
+          "seed": 1001,
+          "sessions": 9,
+          "turn1_seconds": 8.646475649002241,
+          "capacity_exceeded_by": 2.019230769230769
+        }
+      ],
+      "across_runs": {
+        "ttft_p50_seconds": {
+          "n": 1,
+          "mean": 0.04536805799943977,
+          "std": null,
+          "ci95_low": null,
+          "ci95_high": null
+        },
+        "e2e_p50_seconds": {
+          "n": 1,
+          "mean": 0.18862692499897094,
+          "std": null,
+          "ci95_low": null,
+          "ci95_high": null
+        },
+        "tier_hit_share": {
+          "n": 1,
+          "mean": 0.9233478295669806,
+          "std": null,
+          "ci95_low": null,
+          "ci95_high": null
+        },
+        "gpu_hit_share": {
+          "n": 1,
+          "mean": 0.06019049651823591,
+          "std": null,
+          "ci95_low": null,
+          "ci95_high": null
+        },
+        "recomputed_share": {
+          "n": 1,
+          "mean": 0.01646167391478349,
+          "std": null,
+          "ci95_low": null,
+          "ci95_high": null
+        }
+      },
+      "ttft_by_hit_type": {
+        "tier_hit": {
+          "n": 9,
+          "ttft_p50_seconds": 0.04536805799943977
+        },
+        "gpu_hit_only": {
+          "n": 0,
+          "ttft_p50_seconds": null
+        },
+        "miss": {
+          "n": 0,
+          "ttft_p50_seconds": null
+        }
+      },
+      "length": 4096,
+      "sessions_per_run": 9,
+      "requests": [
+        {
+          "ttft_seconds": 0.03706772599980468,
+          "text": "The passage passage passage appears to be a nonsensical collection of words and phrases lacking coherent structure or meaningful.\"",
+          "prompt_tokens": 4135,
+          "completion_tokens": 23,
+          "cached_tokens": 4096,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.18862692499897094,
+          "length": 4096,
+          "run": 1,
+          "session": 2,
+          "position": 0,
+          "turn1_prompt_tokens": 4096,
+          "source_tokens": {
+            "local_compute": 39.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 4080.0
+          }
+        },
+        {
+          "ttft_seconds": 0.050124230998335406,
+          "text": "I would check the input for any obvious errors boundaries structure or logical words.",
+          "prompt_tokens": 4143,
+          "completion_tokens": 16,
+          "cached_tokens": 4096,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.1498533789999783,
+          "length": 4096,
+          "run": 1,
+          "session": 1,
+          "position": 1,
+          "turn1_prompt_tokens": 4096,
+          "source_tokens": {
+            "local_compute": 47.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 4080.0
+          }
+        },
+        {
+          "ttft_seconds": 0.050267078000615584,
+          "text": "I would check first if the passage has any discernible structure or coherent sentences that could help in understanding the intended meaning.",
+          "prompt_tokens": 4181,
+          "completion_tokens": 25,
+          "cached_tokens": 4096,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.21565157300210558,
+          "length": 4096,
+          "run": 1,
+          "session": 5,
+          "position": 2,
+          "turn1_prompt_tokens": 4096,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 4080.0
+          }
+        },
+        {
+          "ttft_seconds": 0.044825803001003806,
+          "text": "I would check first if the text contains any clear topics or themes that could help in summarizing it more text.",
+          "prompt_tokens": 4179,
+          "completion_tokens": 24,
+          "cached_tokens": 4096,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.2035912110004574,
+          "length": 4096,
+          "run": 1,
+          "session": 7,
+          "position": 3,
+          "turn1_prompt_tokens": 4096,
+          "source_tokens": {
+            "local_compute": 83.0,
+            "local_cache_hit": 2128.0,
+            "external_kv_transfer": 1968.0
+          }
+        },
+        {
+          "ttft_seconds": 0.05225889800203731,
+          "text": "I would check the title or heading of the document first.",
+          "prompt_tokens": 4176,
+          "completion_tokens": 13,
+          "cached_tokens": 4096,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.13254868800140684,
+          "length": 4096,
+          "run": 1,
+          "session": 4,
+          "position": 4,
+          "turn1_prompt_tokens": 4096,
+          "source_tokens": {
+            "local_compute": 80.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 4080.0
+          }
+        },
+        {
+          "ttft_seconds": 0.043391193001298234,
+          "text": "I would check the document for any clear instructions or identifiable headers to understand the context and structure.",
+          "prompt_tokens": 4181,
+          "completion_tokens": 20,
+          "cached_tokens": 4096,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.17461220000041067,
+          "length": 4096,
+          "run": 1,
+          "session": 8,
+          "position": 5,
+          "turn1_prompt_tokens": 4096,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 4080.0
+          }
+        },
+        {
+          "ttft_seconds": 0.04711615499763866,
+          "text": "The passage appears to be a random appears to be if trying to make sense of the random collection of words and phrases that might form any underlying structure or coherent theme despite its apparent randomness.",
+          "prompt_tokens": 4163,
+          "completion_tokens": 38,
+          "cached_tokens": 4096,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.3045262299965543,
+          "length": 4096,
+          "run": 1,
+          "session": 6,
+          "position": 6,
+          "turn1_prompt_tokens": 4096,
+          "source_tokens": {
+            "local_compute": 67.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 4080.0
+          }
+        },
+        {
+          "ttft_seconds": 0.044536207999044564,
+          "text": "To check first, I structure for any coherent sentences or logical that could help in summarizing it effectively.",
+          "prompt_tokens": 4179,
+          "completion_tokens": 22,
+          "cached_tokens": 4096,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.19926465200114762,
+          "length": 4096,
+          "run": 1,
+          "session": 3,
+          "position": 7,
+          "turn1_prompt_tokens": 4096,
+          "source_tokens": {
+            "local_compute": 83.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 4080.0
+          }
+        },
+        {
+          "ttft_seconds": 0.04536805799943977,
+          "text": "sequence of words and phrases lacking coherent structure or and does coherent idea",
+          "prompt_tokens": 4144,
+          "completion_tokens": 14,
+          "cached_tokens": 4096,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.13456658299764968,
+          "length": 4096,
+          "run": 1,
+          "session": 0,
+          "position": 8,
+          "turn1_prompt_tokens": 4096,
+          "source_tokens": {
+            "local_compute": 48.0,
+            "local_cache_hit": 16.0,
+            "external_kv_transfer": 4080.0
+          }
+        }
+      ],
+      "outputs": {
+        "1:2": "The passage passage passage appears to be a nonsensical collection of words and phrases lacking coherent structure or meaningful.\"",
+        "1:1": "I would check the input for any obvious errors boundaries structure or logical words.",
+        "1:5": "I would check first if the passage has any discernible structure or coherent sentences that could help in understanding the intended meaning.",
+        "1:7": "I would check first if the text contains any clear topics or themes that could help in summarizing it more text.",
+        "1:4": "I would check the title or heading of the document first.",
+        "1:8": "I would check the document for any clear instructions or identifiable headers to understand the context and structure.",
+        "1:6": "The passage appears to be a random appears to be if trying to make sense of the random collection of words and phrases that might form any underlying structure or coherent theme despite its apparent randomness.",
+        "1:3": "To check first, I structure for any coherent sentences or logical that could help in summarizing it effectively.",
+        "1:0": "sequence of words and phrases lacking coherent structure or and does coherent idea"
+      }
+    }
+  ]
+}

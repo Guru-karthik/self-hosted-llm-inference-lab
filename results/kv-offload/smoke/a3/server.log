@@ -1,0 +1,783 @@
+With `vllm serve`, you should provide the model as a positional argument or in a config file instead of via the `--model` option. The `--model` option will be removed in a future version.
+(APIServer pid=1) INFO 12-05 13:31:33 [api_utils.py:347] 
+(APIServer pid=1) INFO 12-05 13:31:33 [api_utils.py:347]        █     █     █▄   ▄█
+(APIServer pid=1) INFO 12-05 13:31:33 [api_utils.py:347]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.32.0
+(APIServer pid=1) INFO 12-05 13:31:33 [api_utils.py:347]   █▄█▀ █     █     █     █  model   Qwen/Qwen2.5-7B-Instruct-AWQ
+(APIServer pid=1) INFO 12-05 13:31:33 [api_utils.py:347]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=1) INFO 12-05 13:31:33 [api_utils.py:347] 
+(APIServer pid=1) INFO 12-05 13:31:33 [api_utils.py:286] non-default args: {'model_tag': 'Qwen/Qwen2.5-7B-Instruct-AWQ', 'enable_prompt_tokens_details': True, 'model': 'Qwen/Qwen2.5-7B-Instruct-AWQ', 'max_model_len': 4608, 'quantization': 'awq', 'served_model_name': ['qwen2.5-7b-awq'], 'kv_cache_memory_bytes': 1073741824, 'enable_prefix_caching': True, 'max_num_seqs': 8, 'kv_transfer_config': KVTransferConfig(kv_connector='LMCacheConnectorV1', engine_id='95354487-66d3-4c43-82fd-53046d7c964e', kv_buffer_device='cuda', kv_role='kv_both', kv_port=14579, kv_connector_extra_config={}, kv_connector_module_path=None, enable_permute_local_kv=False, kv_load_failure_policy='fail')}
+(APIServer pid=1) INFO 12-05 13:31:33 [arg_utils.py:916] HF_HUB_OFFLINE is True, replace model_id [Qwen/Qwen2.5-7B-Instruct-AWQ] to model_path [/root/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct-AWQ/snapshots/b25037543e9394b818fdfca67ab2a00ecc7dd641]
+(APIServer pid=1) INFO 12-05 13:31:39 [model.py:733] Resolved architecture: Qwen2ForCausalLM
+(APIServer pid=1) INFO 12-05 13:31:39 [model.py:2152] Using max model len 4608
+(APIServer pid=1) INFO 12-05 13:31:40 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=1) WARNING 12-05 13:31:40 [vllm.py:2179] Turning off hybrid kv cache manager because `--kv-transfer-config` selects a KV connector that does not support it. Impact: hybrid SSM models (e.g. Jamba, Bamba) require HMA and will fail at startup without it; models with sliding window attention will run with reduced performance. To add HMA support to a KV connector, subclass `SupportsHMA` defined in kv_connector/v1/base.py (for MultiConnector, all child connectors must support HMA).
+(EngineCore pid=122) INFO 12-05 13:31:48 [core.py:133] Initializing a V1 LLM engine (v0.32.0) with config: model='/root/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct-AWQ/snapshots/b25037543e9394b818fdfca67ab2a00ecc7dd641', speculative_config=None, tokenizer='/root/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct-AWQ/snapshots/b25037543e9394b818fdfca67ab2a00ecc7dd641', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=4608, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=auto_awq, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=qwen2.5-7b-awq, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 16, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=122) INFO 12-05 13:31:48 [parallel_state.py:1906] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_3761a3c38ba74f558dd542bc3017876c backend=nccl
+(EngineCore pid=122) INFO 12-05 13:31:48 [parallel_state.py:2350] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=122) INFO 12-05 13:31:48 [gpu_worker.py:518] Using V2 Model Runner
+(EngineCore pid=122) WARNING 12-05 13:31:49 [buffer_utils.py:47] Pinned memory is not available on this platform; falling back to device memory for UVA buffers.
+(EngineCore pid=122) INFO 12-05 13:31:49 [model_runner.py:392] Loading model from scratch...
+(EngineCore pid=122) INFO 12-05 13:31:49 [__init__.py:923] Using MarlinLinearKernel for mixed-precision linear
+(EngineCore pid=122) INFO 12-05 13:31:49 [auto_awq.py:451] Using MarlinLinearKernel for AutoAWQMarlinLinearMethod
+(EngineCore pid=122) INFO 12-05 13:31:50 [cuda.py:506] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=122) INFO 12-05 13:31:50 [flash_attn.py:1117] Using FlashAttention version 2
+(EngineCore pid=122) INFO 12-05 13:31:51 [base_loader.py:82] Initializing model took 1.621836 seconds
+(EngineCore pid=122) INFO 12-05 13:31:51 [weight_utils.py:1108] Filesystem type for checkpoints: EXT4. Checkpoint size: 5.19 GiB. Available RAM: 8.06 GiB.
+(EngineCore pid=122) INFO 12-05 13:31:51 [weight_utils.py:1131] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:01<00:01,  1.99s/it]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:02<00:00,  1.26s/it]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:02<00:00,  1.37s/it]
+
+(EngineCore pid=122) INFO 12-05 13:31:53 [default_loader.py:501] Loading weights took 2.78 seconds
+(EngineCore pid=122) INFO 12-05 13:31:55 [model_runner.py:424] Model loading took 5.29 GiB memory and 6.604112 seconds
+(EngineCore pid=122) INFO 12-05 13:31:55 [topk_topp_sampler.py:124] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=122) INFO 12-05 13:31:55 [torch_utils.py:295] Reducing Torch threads from 8 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=122) INFO 12-05 13:31:55 [utils.py:347] Using LBNHC KV cache layout.
+(EngineCore pid=122) INFO 12-05 13:31:56 [monitor.py:40] [backbone] Starting torch.compile
+(EngineCore pid=122) INFO 12-05 13:32:00 [backends.py:1104] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/c975b815ef/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=122) INFO 12-05 13:32:00 [backends.py:1166] [backbone] Dynamo bytecode transform time: 3.88 s
+(EngineCore pid=122) INFO 12-05 13:32:05 [backends.py:398] [backbone] Compiling a graph for compile range (1, 2048) takes 4.56 s
+(EngineCore pid=122) INFO 12-05 13:32:07 [backends.py:927] collected artifacts: 29 entries, 3 artifacts, 5071933 bytes total
+(EngineCore pid=122) INFO 12-05 13:32:07 [decorators.py:743] [backbone] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/2fdf80950bcf1880821c196585307f1ae9984643e5e683cd49771cf1afaf0fc8/rank_0_0/model
+(EngineCore pid=122) INFO 12-05 13:32:07 [monitor.py:62] [backbone] torch.compile took 11.11 s in total
+(EngineCore pid=122) INFO 12-05 13:32:07 [monitor.py:91] [backbone] Initial profiling/warmup run took 0.02 s
+(EngineCore pid=122) INFO 12-05 13:32:08 [gpu_worker.py:669] Initial free memory 14.66 GiB, reserved 1.0 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial free memory between the current run and the previous run where kv_cache_memory_bytes is suggested and update it correspondingly.
+(EngineCore pid=122) INFO 12-05 13:32:08 [kv_cache_utils.py:2327] GPU KV cache size: 18,720 tokens, Maximum concurrency for 4,608 tokens per request: 4.06x
+(EngineCore pid=122) INFO 12-05 13:32:08 [factory.py:62] Creating v1 connector with name: LMCacheConnectorV1 and engine_id: 95354487-66d3-4c43-82fd-53046d7c964e
+(EngineCore pid=122) WARNING 12-05 13:32:08 [base.py:214] Initializing KVConnectorBase_V1. This API is experimental and subject to change in the future as we iterate the design.
+(EngineCore pid=122) INFO 12-05 13:32:08 [lmcache_connector.py:100] Initializing latest dev LMCache connector
+[32;20m[2026-12-05 13:32:08,899] LMCache INFO:[0m torch_dev=<module 'torch.cuda' from '/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py'>, torch_device_type=cuda [3m(_device_detect.py:311:lmcache.v1.platform._device_detect)[0m
+[32;20m[2026-12-05 13:32:08,899] LMCache INFO:[0m Auto-selected backend [cuda] for accelerator 'cuda' from candidate backends [cuda, rocm]. [3m(__init__.py:154:lmcache.v1.platform)[0m
+[32;20m[2026-12-05 13:32:09,124] LMCache INFO:[0m Discovered API module: env_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-05 13:32:09,138] LMCache INFO:[0m Discovered API module: loglevel_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-05 13:32:09,139] LMCache INFO:[0m Discovered API module: metrics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-05 13:32:09,140] LMCache INFO:[0m Discovered API module: periodic_thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-05 13:32:09,141] LMCache INFO:[0m Discovered API module: run_script_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-05 13:32:09,142] LMCache INFO:[0m Discovered API module: thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-05 13:32:09,145] LMCache INFO:[0m Discovered API module: backend_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-05 13:32:09,146] LMCache INFO:[0m Discovered API module: bypass_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-05 13:32:09,149] LMCache INFO:[0m Discovered API module: cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-05 13:32:09,158] LMCache INFO:[0m Discovered API module: chunk_statistics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-05 13:32:09,159] LMCache INFO:[0m Discovered API module: conf_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-05 13:32:09,160] LMCache INFO:[0m Discovered API module: freeze_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-05 13:32:09,161] LMCache INFO:[0m Discovered API module: hot_cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-05 13:32:09,162] LMCache INFO:[0m Discovered API module: inference_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-05 13:32:09,164] LMCache INFO:[0m Discovered API module: load_fs_chunks_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-05 13:32:09,165] LMCache INFO:[0m Discovered API module: lookup_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-05 13:32:09,165] LMCache INFO:[0m Discovered API module: version_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-05 13:32:09,171] LMCache INFO:[0m Discovered API module: key_stats_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-05 13:32:09,172] LMCache INFO:[0m Discovered API module: worker_info_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[33;20m[2026-12-05 13:32:09,184] LMCache WARNING:[0m No LMCache configuration file is set. Trying to read configurations from the environment variables. [3m(utils.py:183:lmcache.integration.vllm.utils)[0m
+[33;20m[2026-12-05 13:32:09,184] LMCache WARNING:[0m You can set the configuration file through the environment variable: LMCACHE_CONFIG_FILE [3m(utils.py:187:lmcache.integration.vllm.utils)[0m
+[32;20m[2026-12-05 13:32:09,184] LMCache INFO:[0m num_layer: 28, chunk_size: 256, num_kv_head (per gpu): 4, head_size: 128, hidden_dim (D) for KV (per gpu): 512, use mla: False, kv shape: (28, 2, 256, 4, 128), num_draft_layers: 0 [3m(vllm_service_factory.py:111:lmcache.integration.vllm.vllm_service_factory)[0m
+[32;20m[2026-12-05 13:32:09,185] LMCache INFO:[0m Creating LMCacheEngine instance vllm-instance [3m(cache_engine.py:2138:lmcache.v1.cache_engine)[0m
+[32;20m[2026-12-05 13:32:09,185] LMCache INFO:[0m NUMA mapping for instance vllm-instance: None [3m(cache_engine.py:2141:lmcache.v1.cache_engine)[0m
+[33;20m[2026-12-05 13:32:09,185] LMCache WARNING:[0m Could not load 'builtin' from vLLM. Using builtin hash. This may cause inconsistencies in distributed caching. [3m(token_database.py:162:lmcache.v1.token_database)[0m
+[33;20m[2026-12-05 13:32:09,185] LMCache WARNING:[0m Using builtin hash without PYTHONHASHSEED set. For production environments (non-testing scenarios), you MUST set PYTHONHASHSEED to ensure consistent hashing across processes. Example: export PYTHONHASHSEED=0 [3m(token_database.py:170:lmcache.v1.token_database)[0m
+[32;20m[2026-12-05 13:32:09,185] LMCache INFO:[0m Initialized NONE_HASH=-3834955198597118304 from vLLM (>= PR#20511) [3m(token_database.py:100:lmcache.v1.token_database)[0m
+[32;20m[2026-12-05 13:32:09,185] LMCache INFO:[0m Using hash algorithm: builtin [3m(token_database.py:110:lmcache.v1.token_database)[0m
+[32;20m[2026-12-05 13:32:09,187] LMCache INFO:[0m Creating LMCacheEngine with config: {'chunk_size': 256, 'local_cpu': True, 'max_local_cpu_size': 4.0, 'local_cpu_use_hugepages': False, 'reserve_local_cpu_size': 0.0, 'local_disk': None, 'local_disk_path_sharding': 'by_gpu', 'max_local_disk_size': 0.0, 'remote_url': None, 'remote_serde': 'naive', 'use_layerwise': False, 'save_decode_cache': False, 'pre_caching_hash_algorithm': 'builtin', 'enable_blending': False, 'blend_recompute_ratios': None, 'blend_thresholds': None, 'blend_check_layers': None, 'blend_min_tokens': 256, 'blend_special_str': ' # # ', 'retrieve_locations': None, 'store_location': None, 'enable_p2p': False, 'p2p_host': None, 'p2p_init_ports': None, 'p2p_lookup_ports': None, 'mp_host': None, 'mp_port': 5555, 'enable_controller': False, 'lmcache_instance_id': 'lmcacheengineconfig_4bde5448b8e04a15ba110dbd2faa9a44', 'controller_pull_url': None, 'controller_reply_url': None, 'lmcache_worker_ports': None, 'lmcache_worker_ids': None, 'lmcache_worker_heartbeat_delay_time': 10, 'lmcache_worker_heartbeat_time': None, 'enable_pd': False, 'pd_role': None, 'pd_buffer_size': None, 'pd_buffer_device': None, 'pd_peer_host': None, 'pd_peer_init_port': None, 'pd_peer_alloc_port': None, 'pd_peer_query_port': None, 'pd_proxy_host': None, 'pd_proxy_port': None, 'pd_allocation_timeout_sec': inf, 'pd_shutdown_timeout_sec': 5.0, 'pd_condition_poll_interval_sec': 0.005, 'pd_max_prefill_len': 0, 'pd_backend_mode': 'async', 'pd_skip_proxy_notification': False, 'pd_bidirectional': False, 'transfer_channel': None, 'nixl_backends': None, 'nixl_buffer_size': None, 'nixl_buffer_device': None, 'gds_path': None, 'gds_path_sharding': 'by_gpu', 'gds_buffer_size': None, 'maru_path': None, 'maru_pool_size': 4.0, 'use_gds': True, 'gds_backend': 'cufile', 'audit_actual_remote_url': None, 'internal_api_server_host': '127.0.0.1', 'extra_config': None, 'save_unfull_chunk': False, 'blocking_timeout_secs': 10, 'external_lookup_client': None, 'py_enable_gc': True, 'cache_policy': 'LRU', 'numa_mode': None, 'enable_async_loading': False, 'internal_api_server_enabled': False, 'internal_api_server_port_start': 6999, 'priority_limit': None, 'internal_api_server_include_index_list': None, 'internal_api_server_socket_path_prefix': None, 'runtime_plugin_locations': None, 'storage_plugins': None, 'remote_storage_plugins': None, 'lookup_timeout_ms': 3000, 'min_retrieve_tokens': 0, 'hit_miss_ratio': None, 'lookup_server_worker_ids': None, 'enable_scheduler_bypass_lookup': False, 'script_allowed_imports': None, 'run_script_api_enabled': False, 'enable_lazy_memory_allocator': False, 'lazy_memory_initial_ratio': 0.2, 'lazy_memory_expand_trigger_ratio': 0.5, 'lazy_memory_step_ratio': 0.1, 'lazy_memory_safe_size': 0.0, 'enable_chunk_statistics': False, 'chunk_statistics_auto_start_statistics': False, 'chunk_statistics_auto_exit_timeout_hours': 0.0, 'chunk_statistics_auto_exit_target_unique_chunks': 0, 'chunk_statistics_strategy': 'memory_bloom_filter', 'enable_kv_events': False, 'use_gpu_connector_v3': False, 'pin_timeout_sec': 300, 'pin_check_interval_sec': 30, 'remote_config_url': None, 'app_id': None, 'enable_hidden_state_cache': False, 'max_hidden_state_cpu_size': 2.0, 'hidden_state_layers': None, 'hidden_states_retrieve_mode': 'prefix_strict'} [3m(cache_engine.py:109:lmcache.v1.cache_engine)[0m
+[32;20m[2026-12-05 13:32:09,187] LMCache INFO:[0m LMCacheWorker is not initialized (related configs: enable_controller: False, role: worker, worker_id: 0, worker_ids: [0]). [3m(cache_engine.py:159:lmcache.v1.cache_engine)[0m
+[32;20m[2026-12-05 13:32:09,187] LMCache INFO:[0m KV events are disabled. [3m(cache_engine.py:188:lmcache.v1.cache_engine)[0m
+[32;20m[2026-12-05 13:32:09,188] LMCache INFO:[0m Initializing usage context. [3m(context.py:171:lmcache.usage_telemetry.context)[0m
+[32;20m[2026-12-05 13:32:09,189] LMCache INFO:[0m PeriodicThread PinMonitor-thread entering main loop (interval=30.0s) [3m(periodic_thread.py:304:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-12-05 13:32:09,189] LMCache INFO:[0m Started PeriodicThread: PinMonitor-thread (level=critical, interval=30.0s, init_wait=0.0s) [3m(periodic_thread.py:248:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-12-05 13:32:09,190] LMCache INFO:[0m PinMonitor started [3m(pin_monitor.py:223:lmcache.v1.pin_monitor)[0m
+[32;20m[2026-12-05 13:32:09,631] LMCache INFO:[0m lmcache lookup server started [3m(lmcache_lookup_client.py:270:lmcache.v1.lookup_client.lmcache_lookup_client)[0m
+[32;20m[2026-12-05 13:32:09,642] LMCache INFO:[0m Internal API server disabled. internal_api_server_enabled=False, port_offset=1, port=7000, socket_path=None, include_index_list=None [3m(api_server.py:67:lmcache.v1.internal_api_server.api_server)[0m
+[32;20m[2026-12-05 13:32:09,643] LMCache INFO:[0m LMCache initialized for role KVConnectorRole.WORKER with version 0.5.6-g3e11e108, vllm version 0.32.0, lmcache cache_engine metadata: LMCacheMetadata(model_name='/root/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct-AWQ/snapshots/b25037543e9394b818fdfca67ab2a00ecc7dd641', world_size=1, local_world_size=1, worker_id=0, local_worker_id=0, kv_dtype=torch.float16, kv_shape=(28, 2, 256, 4, 128), use_mla=False, role='worker', served_model_name='qwen2.5-7b-awq', chunk_size=256, kv_layer_groups_manager=None, engine_id='95354487-66d3-4c43-82fd-53046d7c964e', kv_connector_extra_config={}) [3m(vllm_v1_adapter.py:485:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:32:09,650] LMCache INFO:[0m Registering KV caches [3m(vllm_v1_adapter.py:748:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:32:09,650] LMCache INFO:[0m Post initializing LMCacheEngine [3m(cache_engine.py:303:lmcache.v1.cache_engine)[0m
+[32;20m[2026-12-05 13:32:09,650] LMCache INFO:[0m Initialize storage manager on rank 0, use layerwise: False,save only first rank: False [3m(cache_engine.py:315:lmcache.v1.cache_engine)[0m
+[32;20m[2026-12-05 13:32:09,651] LMCache INFO:[0m Initializing LRUCachePolicy [3m(lru.py:22:lmcache.v1.storage_backend.cache_policy.lru)[0m
+[32;20m[2026-12-05 13:32:09,651] LMCache INFO:[0m NUMA mapping None [3m(local_cpu_backend.py:399:lmcache.v1.storage_backend.local_cpu_backend)[0m
+[33;20m[2026-12-05 13:32:13,530] LMCache WARNING:[0m Controller message sender is not initialized [3m(local_cpu_backend.py:105:lmcache.v1.storage_backend.local_cpu_backend)[0m
+[32;20m[2026-12-05 13:32:13,530] LMCache INFO:[0m Created backend: LocalCPUBackend (LocalCPUBackend) [3m(storage_manager.py:1298:lmcache.v1.storage_backend.storage_manager)[0m
+[32;20m[2026-12-05 13:32:13,539] LMCache INFO:[0m No active health checks to monitor, skipping monitor thread [3m(base.py:508:lmcache.v1.health_monitor.base)[0m
+[32;20m[2026-12-05 13:32:13,539] LMCache INFO:[0m Health monitor initialized and started [3m(base_service_factory.py:126:lmcache.integration.base_service_factory)[0m
+(EngineCore pid=122) INFO 12-05 13:32:13 [kernel_warmup.py:176] JIT kernel warmup starting.
+(EngineCore pid=122) INFO 12-05 13:32:13 [kernel_warmup.py:189] JIT kernel warmup finished in 0.00s.
+(EngineCore pid=122) INFO 12-05 13:32:13 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=122) INFO 12-05 13:32:13 [kernel_warmup.py:460] Using FlashInfer autotune cache file: /root/.cache/vllm/flashinfer_autotune_cache/0.7.0.post1/120f/4da941022ba8fd25f6b44f0ef9c8ed0bea5f81a331b2f44a709399dce9c648ed/autotune_configs_dp0_rank0.json
+2026-12-05 13:32:13,794 - INFO - autotuner.py:1046 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(EngineCore pid=122) INFO 12-05 13:32:13 [kernel_warmup.py:367] Running FlashInfer autotune with 2048 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048).
+2026-12-05 13:32:37,251 - INFO - autotuner.py:1069 - flashinfer.jit: [Autotuner]: Autotuning process ends
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/5 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 5/5 [00:00<00:00, 49.16it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 5/5 [00:00<00:00, 49.08it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/4 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  25%|██▌       | 1/4 [00:34<01:43, 34.65s/it]Capturing CUDA graphs (FULL): 100%|██████████| 4/4 [00:34<00:00,  6.58s/it]Capturing CUDA graphs (FULL): 100%|██████████| 4/4 [00:34<00:00,  8.69s/it]
+(EngineCore pid=122) INFO 12-05 13:33:32 [model_runner.py:1127] Graph capturing finished in 36 secs, took 0.04 GiB
+(EngineCore pid=122) INFO 12-05 13:33:33 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=122) INFO 12-05 13:33:33 [core.py:395] init engine (profile, create kv cache, warmup model) took 98.05 s (compilation: 11.11 s)
+(EngineCore pid=122) INFO 12-05 13:33:34 [factory.py:62] Creating v1 connector with name: LMCacheConnectorV1 and engine_id: 95354487-66d3-4c43-82fd-53046d7c964e
+(EngineCore pid=122) WARNING 12-05 13:33:34 [base.py:214] Initializing KVConnectorBase_V1. This API is experimental and subject to change in the future as we iterate the design.
+(EngineCore pid=122) INFO 12-05 13:33:34 [lmcache_connector.py:100] Initializing latest dev LMCache connector
+
+ _     __  __    ____           _          
+| |   |  \/  |  / ___|__ _  ___| |__   ___      LMCache v0.5.6 (g3e11e108)
+| |   | |\/| | | |   / _` |/ __| '_ \ / _ \     Website:  https://lmcache.ai/
+| |___| |  | | | |__| (_| | (__| | | |  __/     Recipes:  https://docs.lmcache.ai/recipes
+|_____|_|  |_|  \____\__,_|\___|_| |_|\___|     LinkedIn: https://www.linkedin.com/company/lmcache-lab
+Set LMCACHE_DISABLE_BANNER=1 to hide this banner.
+
+[32;20m[2026-12-05 13:33:34,537] LMCache INFO:[0m num_layer: 28, chunk_size: 256, num_kv_head (per gpu): 4, head_size: 128, hidden_dim (D) for KV (per gpu): 512, use mla: False, kv shape: (28, 2, 256, 4, 128), num_draft_layers: 0 [3m(vllm_service_factory.py:111:lmcache.integration.vllm.vllm_service_factory)[0m
+[32;20m[2026-12-05 13:33:34,541] LMCache INFO:[0m Transport connecting to rank 0 with socket path /tmp/engine_95354487-66d3-4c43-82fd-53046d7c964e_service_lookup_lmcache_rpc_port_0 [3m(zmq_transport.py:53:lmcache.v1.rpc.zmq_transport)[0m
+[33;20m[2026-12-05 13:33:34,547] LMCache WARNING:[0m Could not load 'builtin' from vLLM. Using builtin hash. This may cause inconsistencies in distributed caching. [3m(token_database.py:162:lmcache.v1.token_database)[0m
+[33;20m[2026-12-05 13:33:34,547] LMCache WARNING:[0m Using builtin hash without PYTHONHASHSEED set. For production environments (non-testing scenarios), you MUST set PYTHONHASHSEED to ensure consistent hashing across processes. Example: export PYTHONHASHSEED=0 [3m(token_database.py:170:lmcache.v1.token_database)[0m
+[32;20m[2026-12-05 13:33:34,547] LMCache INFO:[0m Initialized NONE_HASH=-3834955198597118304 from vLLM (>= PR#20511) [3m(token_database.py:100:lmcache.v1.token_database)[0m
+[32;20m[2026-12-05 13:33:34,547] LMCache INFO:[0m Using hash algorithm: builtin [3m(token_database.py:110:lmcache.v1.token_database)[0m
+[32;20m[2026-12-05 13:33:34,548] LMCache INFO:[0m Internal API server disabled. internal_api_server_enabled=False, port_offset=0, port=6999, socket_path=None, include_index_list=None [3m(api_server.py:67:lmcache.v1.internal_api_server.api_server)[0m
+[32;20m[2026-12-05 13:33:34,548] LMCache INFO:[0m LMCache initialized for role KVConnectorRole.SCHEDULER with version 0.5.6-g3e11e108, vllm version 0.32.0, lmcache cache_engine metadata: None [3m(vllm_v1_adapter.py:485:lmcache.integration.vllm.vllm_v1_adapter)[0m
+(EngineCore pid=122) INFO 12-05 13:33:34 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=1) INFO 12-05 13:33:36 [entry.py:136] Supported tasks: ['generate']
+(APIServer pid=1) INFO 12-05 13:33:36 [factories.py:89] Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.
+(APIServer pid=1) INFO 12-05 13:33:37 [hf.py:648] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=1) WARNING 12-05 13:33:37 [model.py:1893] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'repetition_penalty': 1.05, 'temperature': 0.7, 'top_k': 20, 'top_p': 0.8}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=1) INFO 12-05 13:33:37 [entry.py:140] Starting vLLM server on http://0.0.0.0:8000
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:186] Available routes are:
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /openapi.json, Methods: HEAD, GET
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /docs, Methods: HEAD, GET
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /redoc, Methods: HEAD, GET
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /load, Methods: GET
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /version, Methods: GET
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /kv_event_sources, Methods: GET
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /health, Methods: GET
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /metrics, Methods: GET
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /tokenize, Methods: POST
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /detokenize, Methods: POST
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /v1/models, Methods: GET
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /v1/systemone, Methods: POST
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /ping, Methods: GET
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /ping, Methods: POST
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /invocations, Methods: POST
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /v1/responses, Methods: POST
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /v1/completions, Methods: POST
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /v1/messages, Methods: POST
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /generative_scoring, Methods: POST
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /v1/chat/completions/render, Methods: POST
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /v1/messages/render, Methods: POST
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /v1/completions/render, Methods: POST
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /v1/responses/render, Methods: POST
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /v1/chat/completions/derender, Methods: POST
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /v1/completions/derender, Methods: POST
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /inference/v1/generate, Methods: POST
+(APIServer pid=1) INFO 12-05 13:33:37 [launcher.py:195] Route: /inference/v1/abort_requests, Methods: POST
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     172.18.0.1:49854 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.18.0.1:49856 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:49868 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:49882 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:49892 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:49904 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:49910 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:49920 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:49922 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:43,949] LMCache INFO:[0m Reqid: chatcmpl-899d2f6e4658bf12-967958ad, Total tokens 1024, Inference Engine computed tokens: 0, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+(EngineCore pid=122) WARNING 12-05 13:33:44 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _gumbel_sample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+[32;20m[2026-12-05 13:33:44,289] LMCache INFO:[0m Engine KV Format: EngineKVFormat.NL_X_NB_BS_NH_CS NL x [NB, BS, NH, CS] [3m(detection.py:69:lmcache.v1.gpu_connector.kv_format.detection)[0m
+[32;20m[2026-12-05 13:33:44,289] LMCache INFO:[0m Group 0 first-layer tensor: layer_idx=0 shape=(1170, 16, 4, 256) stride=(16384, 1024, 256, 1) is_contiguous=True dtype=torch.float16 device=cuda:0 storage_offset=0 numel=19169280 storage_nbytes=1073479680 padding_per_block=0 [3m(utils.py:651:lmcache.v1.gpu_connector.utils)[0m
+[32;20m[2026-12-05 13:33:44,311] LMCache INFO:[0m [req_id=chatcmpl-899d2f6e4658bf12-967958ad] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 30.3554 ms, throughput: 1.8016 GB/s; offload_time: 30.2637 ms, put_time: 0.0526 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:49934 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:49938 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:49952 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:49968 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:49970 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:44,780] LMCache INFO:[0m Reqid: chatcmpl-b94b69daac23c9b6-92cb296b, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:33:44,963] LMCache INFO:[0m [req_id=chatcmpl-b94b69daac23c9b6-92cb296b] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 3.8407 ms, throughput: 14.2391 GB/s; offload_time: 3.7523 ms, put_time: 0.0427 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:49978 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:49994 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50060 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50062 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50070 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50072 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50076 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50090 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50092 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:45,450] LMCache INFO:[0m Reqid: chatcmpl-a572d24e4316ff4d-8bf44548, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:33:45,621] LMCache INFO:[0m [req_id=chatcmpl-a572d24e4316ff4d-8bf44548] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 3.3769 ms, throughput: 16.1947 GB/s; offload_time: 3.3004 ms, put_time: 0.0376 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:50100 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50114 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50122 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50130 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50132 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:46,097] LMCache INFO:[0m Reqid: chatcmpl-b082cbbc45e13cec-ae12a49f, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:33:46,265] LMCache INFO:[0m [req_id=chatcmpl-b082cbbc45e13cec-ae12a49f] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 3.9944 ms, throughput: 13.6911 GB/s; offload_time: 3.9211 ms, put_time: 0.0327 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:50138 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50152 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50162 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50168 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50172 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50182 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50186 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50196 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:46,730] LMCache INFO:[0m Reqid: chatcmpl-90f593e5e19f4cb2-9297dbcd, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:33:46,897] LMCache INFO:[0m [req_id=chatcmpl-90f593e5e19f4cb2-9297dbcd] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 3.3077 ms, throughput: 16.5335 GB/s; offload_time: 3.2146 ms, put_time: 0.0347 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:50212 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50228 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50232 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50242 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50256 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50260 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50264 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50278 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50288 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50302 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:47,373] LMCache INFO:[0m Reqid: chatcmpl-b2d974a2b5173ca3-b117dca6, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:33:47,542] LMCache INFO:[0m [req_id=chatcmpl-b2d974a2b5173ca3-b117dca6] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 4.6786 ms, throughput: 11.6889 GB/s; offload_time: 4.5928 ms, put_time: 0.0387 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:40638 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40650 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40656 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40668 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40670 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40678 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40682 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:48,000] LMCache INFO:[0m Reqid: chatcmpl-9883612eb4710c51-89a27b61, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:33:48,166] LMCache INFO:[0m [req_id=chatcmpl-9883612eb4710c51-89a27b61] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 3.2997 ms, throughput: 16.5733 GB/s; offload_time: 3.2182 ms, put_time: 0.0357 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:40690 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40692 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40702 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40706 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40708 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40718 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40722 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40724 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40736 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:48,539] LMCache INFO:[0m Reqid: chatcmpl-873ac5c09eddb3e3-855cae04, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:33:48,706] LMCache INFO:[0m [req_id=chatcmpl-873ac5c09eddb3e3-855cae04] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 3.0144 ms, throughput: 18.1419 GB/s; offload_time: 2.9483 ms, put_time: 0.0306 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:40742 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40752 - "POST /tokenize HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:49,150] LMCache INFO:[0m Reqid: chatcmpl-9d79d0247af80bf5-ade04ce6, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+INFO:     172.18.0.1:40758 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-05 13:33:49 [loggers.py:335] Engine 000: Avg prompt throughput: 605.4 tokens/s, Avg generation throughput: 36.8 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 1.4%, External prefix cache hit rate: 0.0%
+INFO:     172.18.0.1:40770 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:49,317] LMCache INFO:[0m [req_id=chatcmpl-9d79d0247af80bf5-ade04ce6] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 4.1286 ms, throughput: 13.2461 GB/s; offload_time: 4.0639 ms, put_time: 0.0256 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:40778 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40790 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40800 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40810 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40818 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40820 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:49,778] LMCache INFO:[0m Reqid: chatcmpl-b2a3a47841a81c45-a14658d3, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:33:49,946] LMCache INFO:[0m [req_id=chatcmpl-b2a3a47841a81c45-a14658d3] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 3.6578 ms, throughput: 14.9508 GB/s; offload_time: 3.5875 ms, put_time: 0.0319 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:40834 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40850 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40852 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40860 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40866 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:50,403] LMCache INFO:[0m Reqid: chatcmpl-9636bb82dbf31fc9-bdefe572, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:33:50,579] LMCache INFO:[0m [req_id=chatcmpl-9636bb82dbf31fc9-bdefe572] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 3.9952 ms, throughput: 13.6882 GB/s; offload_time: 3.9091 ms, put_time: 0.0445 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:40870 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40880 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40894 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40898 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40906 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40910 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:51,049] LMCache INFO:[0m Reqid: chatcmpl-8f8277abb1ac4975-8731046d, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:33:51,216] LMCache INFO:[0m [req_id=chatcmpl-8f8277abb1ac4975-8731046d] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 2.9752 ms, throughput: 18.3810 GB/s; offload_time: 2.9119 ms, put_time: 0.0292 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:40918 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40922 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40926 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40932 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40948 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40950 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40952 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:51,688] LMCache INFO:[0m Reqid: chatcmpl-9b165d3f855a9602-a833e2a8, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:33:51,855] LMCache INFO:[0m [req_id=chatcmpl-9b165d3f855a9602-a833e2a8] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 3.0345 ms, throughput: 18.0216 GB/s; offload_time: 2.9745 ms, put_time: 0.0266 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:40958 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40960 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40970 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40976 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40978 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40984 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40994 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:40996 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41012 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:52,321] LMCache INFO:[0m Reqid: chatcmpl-b540dc7af1065653-aacdc4c8, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:33:52,489] LMCache INFO:[0m [req_id=chatcmpl-b540dc7af1065653-aacdc4c8] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 2.9163 ms, throughput: 18.7524 GB/s; offload_time: 2.8559 ms, put_time: 0.0271 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:41028 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41038 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41054 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41070 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41072 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41078 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41082 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41090 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41100 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41106 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:52,985] LMCache INFO:[0m Reqid: chatcmpl-9d9d236dee441f25-ad1e0960, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:33:53,151] LMCache INFO:[0m [req_id=chatcmpl-9d9d236dee441f25-ad1e0960] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 3.5275 ms, throughput: 15.5031 GB/s; offload_time: 3.4528 ms, put_time: 0.0344 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:41114 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41116 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41118 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41124 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41128 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41142 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:53,610] LMCache INFO:[0m Reqid: chatcmpl-b1651926f8fc7e73-ac12dffb, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:33:53,776] LMCache INFO:[0m [req_id=chatcmpl-b1651926f8fc7e73-ac12dffb] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 3.1317 ms, throughput: 17.4627 GB/s; offload_time: 3.0488 ms, put_time: 0.0425 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:41150 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41158 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41168 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41172 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41188 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41204 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41208 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:54,237] LMCache INFO:[0m Reqid: chatcmpl-913ee1aea080dcd6-bffad73a, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:33:54,404] LMCache INFO:[0m [req_id=chatcmpl-913ee1aea080dcd6-bffad73a] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 3.5391 ms, throughput: 15.4525 GB/s; offload_time: 3.4709 ms, put_time: 0.0287 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:41216 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41232 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41246 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41254 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41256 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41270 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41286 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41302 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:54,864] LMCache INFO:[0m Reqid: chatcmpl-83b5c2c241ccf7e8-8e94ed67, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:33:55,032] LMCache INFO:[0m [req_id=chatcmpl-83b5c2c241ccf7e8-8e94ed67] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 3.4638 ms, throughput: 15.7882 GB/s; offload_time: 3.3897 ms, put_time: 0.0335 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:41314 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41316 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41318 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41328 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41340 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41346 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:55,490] LMCache INFO:[0m Reqid: chatcmpl-9b651783ef2c353f-af30cbee, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:33:55,656] LMCache INFO:[0m [req_id=chatcmpl-9b651783ef2c353f-af30cbee] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 2.6589 ms, throughput: 20.5676 GB/s; offload_time: 2.5992 ms, put_time: 0.0271 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:41354 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41364 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41378 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41382 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41394 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41402 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41414 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41418 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41432 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:55,960] LMCache INFO:[0m Reqid: chatcmpl-ab835417f1434ddf-ad747289, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:33:56,127] LMCache INFO:[0m [req_id=chatcmpl-ab835417f1434ddf-ad747289] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 2.6295 ms, throughput: 20.7979 GB/s; offload_time: 2.5725 ms, put_time: 0.0259 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:41434 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41438 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41442 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41446 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41460 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41468 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:56,649] LMCache INFO:[0m Reqid: chatcmpl-8f9a6fec99431ae9-a2edcb4c, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:33:56,822] LMCache INFO:[0m [req_id=chatcmpl-8f9a6fec99431ae9-a2edcb4c] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 2.9981 ms, throughput: 18.2406 GB/s; offload_time: 2.9319 ms, put_time: 0.0285 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:41470 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41480 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41492 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41508 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41514 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41520 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41530 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:41540 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:57,284] LMCache INFO:[0m Reqid: chatcmpl-9aef7de9960f286b-8e7cedca, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:33:57,451] LMCache INFO:[0m [req_id=chatcmpl-9aef7de9960f286b-8e7cedca] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 3.1797 ms, throughput: 17.1989 GB/s; offload_time: 3.0918 ms, put_time: 0.0420 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:50382 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50394 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50402 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50414 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50416 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50420 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:57,913] LMCache INFO:[0m Reqid: chatcmpl-8d94b5d8f98c8850-9c5a516f, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:33:58,082] LMCache INFO:[0m [req_id=chatcmpl-8d94b5d8f98c8850-9c5a516f] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 2.6334 ms, throughput: 20.7665 GB/s; offload_time: 2.5753 ms, put_time: 0.0266 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:50426 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50428 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50442 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50450 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50460 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50468 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:58,548] LMCache INFO:[0m Reqid: chatcmpl-9acce0fb1baecc07-bdf6b0d0, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:33:58,716] LMCache INFO:[0m [req_id=chatcmpl-9acce0fb1baecc07-bdf6b0d0] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 2.9097 ms, throughput: 18.7950 GB/s; offload_time: 2.8422 ms, put_time: 0.0305 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:50472 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50476 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50486 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50498 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50504 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50506 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50518 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50528 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:59,197] LMCache INFO:[0m Reqid: chatcmpl-80dc8d821249d155-a316c178, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+(APIServer pid=1) INFO 12-05 13:33:59 [loggers.py:335] Engine 000: Avg prompt throughput: 1612.6 tokens/s, Avg generation throughput: 100.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 1.5%, External prefix cache hit rate: 0.0%
+[32;20m[2026-12-05 13:33:59,365] LMCache INFO:[0m [req_id=chatcmpl-80dc8d821249d155-a316c178] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 2.9923 ms, throughput: 18.2759 GB/s; offload_time: 2.9279 ms, put_time: 0.0291 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:50530 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50546 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50550 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50558 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50566 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50572 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50576 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:33:59,846] LMCache INFO:[0m Reqid: chatcmpl-b9a3f33aa0c12c39-90681584, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:00,016] LMCache INFO:[0m [req_id=chatcmpl-b9a3f33aa0c12c39-90681584] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 4.3563 ms, throughput: 12.5537 GB/s; offload_time: 4.2744 ms, put_time: 0.0393 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:50578 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50592 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50596 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50612 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50626 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:00,483] LMCache INFO:[0m Reqid: chatcmpl-8de77510288703be-a7d3217d, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:00,655] LMCache INFO:[0m [req_id=chatcmpl-8de77510288703be-a7d3217d] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 4.0957 ms, throughput: 13.3525 GB/s; offload_time: 4.0096 ms, put_time: 0.0417 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:50636 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50638 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50644 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50656 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:00,977] LMCache INFO:[0m Reqid: chatcmpl-b259418d87c9eb92-87b3f89b, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:01,146] LMCache INFO:[0m [req_id=chatcmpl-b259418d87c9eb92-87b3f89b] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 2.9333 ms, throughput: 18.6437 GB/s; offload_time: 2.8669 ms, put_time: 0.0290 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:50660 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50674 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50678 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50682 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50686 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50698 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:01,601] LMCache INFO:[0m Reqid: chatcmpl-9e67a77476922308-84315530, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:01,772] LMCache INFO:[0m [req_id=chatcmpl-9e67a77476922308-84315530] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 4.4279 ms, throughput: 12.3508 GB/s; offload_time: 4.3372 ms, put_time: 0.0371 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:50710 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50722 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50724 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50738 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50744 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50758 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50774 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50784 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:02,242] LMCache INFO:[0m Reqid: chatcmpl-91ef703bba39c900-b6a2ee2b, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:02,410] LMCache INFO:[0m [req_id=chatcmpl-91ef703bba39c900-b6a2ee2b] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 3.4605 ms, throughput: 15.8034 GB/s; offload_time: 3.3867 ms, put_time: 0.0313 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:50788 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50792 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50808 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50814 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50826 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50840 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50842 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50846 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:02,880] LMCache INFO:[0m Reqid: chatcmpl-84df19ee2cddd5a8-af828159, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:03,049] LMCache INFO:[0m [req_id=chatcmpl-84df19ee2cddd5a8-af828159] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 3.3028 ms, throughput: 16.5580 GB/s; offload_time: 3.2283 ms, put_time: 0.0319 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:50856 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50872 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50876 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50882 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50884 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50896 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50902 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50908 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50924 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:03,529] LMCache INFO:[0m Reqid: chatcmpl-b15f7ee15e6e033c-a719a33e, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:03,697] LMCache INFO:[0m [req_id=chatcmpl-b15f7ee15e6e033c-a719a33e] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 3.0016 ms, throughput: 18.2195 GB/s; offload_time: 2.9332 ms, put_time: 0.0326 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:50936 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50946 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50960 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50964 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50968 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50974 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:04,154] LMCache INFO:[0m Reqid: chatcmpl-ba534decfb16aecd-a938693d, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:04,323] LMCache INFO:[0m [req_id=chatcmpl-ba534decfb16aecd-a938693d] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 4.4868 ms, throughput: 12.1885 GB/s; offload_time: 4.4090 ms, put_time: 0.0315 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:50988 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:50990 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51002 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51006 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51022 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51032 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:04,788] LMCache INFO:[0m Reqid: chatcmpl-b3f3c16bc80e5eb6-93644075, Total tokens 1024, Inference Engine computed tokens: 16, LMCache hit tokens: 0, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:04,957] LMCache INFO:[0m [req_id=chatcmpl-b3f3c16bc80e5eb6-93644075] Stored 1024 out of total 1024 tokens. size: 0.0547 GB, cost 3.5772 ms, throughput: 15.2876 GB/s; offload_time: 3.4930 ms, put_time: 0.0425 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:51038 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51042 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:05,382] LMCache INFO:[0m Reqid: chatcmpl-82aec56845d138a6-815ff3c2, Total tokens 1109, Inference Engine computed tokens: 1072, LMCache hit tokens: 1024, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+INFO:     172.18.0.1:51048 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51058 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51062 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:05,570] LMCache INFO:[0m Reqid: chatcmpl-9435c7f8c7e9e000-a8454682, Total tokens 1109, Inference Engine computed tokens: 1072, LMCache hit tokens: 1024, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+INFO:     172.18.0.1:51064 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51066 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51070 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:05,778] LMCache INFO:[0m Reqid: chatcmpl-bd3990a21f8f3ace-a19f1c8e, Total tokens 1086, Inference Engine computed tokens: 1056, LMCache hit tokens: 1024, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+INFO:     172.18.0.1:51080 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51092 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51094 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:05,941] LMCache INFO:[0m Reqid: chatcmpl-ae9a35e048885390-a23a1e25, Total tokens 1109, Inference Engine computed tokens: 1072, LMCache hit tokens: 1024, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+INFO:     172.18.0.1:51104 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51110 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51114 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:06,102] LMCache INFO:[0m Reqid: chatcmpl-a6fd63144f23ecf0-9bdc0cf7, Total tokens 1109, Inference Engine computed tokens: 1072, LMCache hit tokens: 1024, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+INFO:     172.18.0.1:51128 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51136 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51150 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:06,303] LMCache INFO:[0m Reqid: chatcmpl-9e9a23ad73901b4d-993f5345, Total tokens 1109, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:06,315] LMCache INFO:[0m [req_id=chatcmpl-9e9a23ad73901b4d-993f5345] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.2021 ms, throughput: 45.4947 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:51160 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51166 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51182 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:06,520] LMCache INFO:[0m Reqid: chatcmpl-8420d12eccff04fe-80492a8a, Total tokens 1109, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:06,524] LMCache INFO:[0m [req_id=chatcmpl-8420d12eccff04fe-80492a8a] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.1449 ms, throughput: 47.7653 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:51186 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51202 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51206 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:06,731] LMCache INFO:[0m Reqid: chatcmpl-90cf06cc9c36e762-b8f43df8, Total tokens 1109, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:06,737] LMCache INFO:[0m [req_id=chatcmpl-90cf06cc9c36e762-b8f43df8] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.7143 ms, throughput: 31.9017 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:51222 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51230 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51236 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:06,948] LMCache INFO:[0m Reqid: chatcmpl-8dcb30c77336df31-b53ce016, Total tokens 1109, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:06,954] LMCache INFO:[0m [req_id=chatcmpl-8dcb30c77336df31-b53ce016] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.5134 ms, throughput: 36.1360 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:51238 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51242 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51248 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:07,178] LMCache INFO:[0m Reqid: chatcmpl-9c84f0069f4c5ecd-ad9529cb, Total tokens 1109, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:07,184] LMCache INFO:[0m [req_id=chatcmpl-9c84f0069f4c5ecd-ad9529cb] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.7543 ms, throughput: 31.1732 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:51254 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51268 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51282 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:07,387] LMCache INFO:[0m Reqid: chatcmpl-871f4250af7f9526-acd34f85, Total tokens 1102, Inference Engine computed tokens: 1072, LMCache hit tokens: 1024, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+INFO:     172.18.0.1:51284 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51294 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:51302 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:07,590] LMCache INFO:[0m Reqid: chatcmpl-90d338b9898f533f-b5220316, Total tokens 1109, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:07,594] LMCache INFO:[0m [req_id=chatcmpl-90d338b9898f533f-b5220316] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.0169 ms, throughput: 53.7795 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:43506 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43508 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43516 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:07,760] LMCache INFO:[0m Reqid: chatcmpl-9c46494cf2491193-83eaddf2, Total tokens 1109, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:07,768] LMCache INFO:[0m [req_id=chatcmpl-9c46494cf2491193-83eaddf2] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.5276 ms, throughput: 35.7986 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:43520 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43536 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43540 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:07,949] LMCache INFO:[0m Reqid: chatcmpl-922278201ecb224b-bd47250b, Total tokens 1109, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:07,954] LMCache INFO:[0m [req_id=chatcmpl-922278201ecb224b-bd47250b] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.4860 ms, throughput: 36.8027 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:43552 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43558 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43572 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:08,130] LMCache INFO:[0m Reqid: chatcmpl-abae429d69459747-b173f46a, Total tokens 1109, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:08,133] LMCache INFO:[0m [req_id=chatcmpl-abae429d69459747-b173f46a] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.0233 ms, throughput: 53.4409 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:43586 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43590 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43598 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:08,346] LMCache INFO:[0m Reqid: chatcmpl-b531d0d2ef381b3a-a9c8b574, Total tokens 1109, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:08,350] LMCache INFO:[0m [req_id=chatcmpl-b531d0d2ef381b3a-a9c8b574] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.1266 ms, throughput: 48.5404 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:43612 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43622 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:08,543] LMCache INFO:[0m Reqid: chatcmpl-a432930d9df11a85-aa5406e0, Total tokens 1109, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:08,550] LMCache INFO:[0m [req_id=chatcmpl-a432930d9df11a85-aa5406e0] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.4650 ms, throughput: 37.3286 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:43634 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43636 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43644 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:08,760] LMCache INFO:[0m Reqid: chatcmpl-905542bdbd2cf3ff-8e1be552, Total tokens 1109, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:08,765] LMCache INFO:[0m [req_id=chatcmpl-905542bdbd2cf3ff-8e1be552] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.8980 ms, throughput: 28.8137 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:43648 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43660 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43662 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:08,987] LMCache INFO:[0m Reqid: chatcmpl-b502ef16321812dd-b77405a8, Total tokens 1087, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:08,991] LMCache INFO:[0m [req_id=chatcmpl-b502ef16321812dd-b77405a8] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.1372 ms, throughput: 48.0899 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:43666 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43674 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43688 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:09,173] LMCache INFO:[0m Reqid: chatcmpl-b149a645d40caa79-8c7abf45, Total tokens 1109, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:09,177] LMCache INFO:[0m [req_id=chatcmpl-b149a645d40caa79-8c7abf45] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.1542 ms, throughput: 47.3820 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+(APIServer pid=1) INFO 12-05 13:34:09 [loggers.py:335] Engine 000: Avg prompt throughput: 1145.5 tokens/s, Avg generation throughput: 105.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.0%, Prefix cache hit rate: 12.6%, External prefix cache hit rate: 28.4%
+INFO:     172.18.0.1:43704 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43720 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43724 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:09,375] LMCache INFO:[0m Reqid: chatcmpl-9330618baa5f122e-b35a16a9, Total tokens 1109, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:09,379] LMCache INFO:[0m [req_id=chatcmpl-9330618baa5f122e-b35a16a9] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.2299 ms, throughput: 44.4638 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:43736 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43750 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43764 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:09,545] LMCache INFO:[0m Reqid: chatcmpl-b2066d666e0991f2-8b6a0881, Total tokens 1109, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:09,549] LMCache INFO:[0m [req_id=chatcmpl-b2066d666e0991f2-8b6a0881] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.2551 ms, throughput: 43.5708 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:43778 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43794 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:09,766] LMCache INFO:[0m Reqid: chatcmpl-991f85684320230f-9aa0a748, Total tokens 1084, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:09,769] LMCache INFO:[0m [req_id=chatcmpl-991f85684320230f-9aa0a748] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.0435 ms, throughput: 52.4102 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:43812 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43822 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43836 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:09,999] LMCache INFO:[0m Reqid: chatcmpl-851d83d672c17699-83540fd2, Total tokens 1109, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:10,004] LMCache INFO:[0m [req_id=chatcmpl-851d83d672c17699-83540fd2] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.5257 ms, throughput: 35.8449 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:43840 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43848 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43852 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:10,259] LMCache INFO:[0m Reqid: chatcmpl-b869bf7f6dd9d93c-b6f65b7d, Total tokens 1109, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:10,265] LMCache INFO:[0m [req_id=chatcmpl-b869bf7f6dd9d93c-b6f65b7d] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.6104 ms, throughput: 33.9598 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:43858 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43870 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43882 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:10,436] LMCache INFO:[0m Reqid: chatcmpl-9932310abee9eecd-b75623d5, Total tokens 1109, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:10,440] LMCache INFO:[0m [req_id=chatcmpl-9932310abee9eecd-b75623d5] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.4221 ms, throughput: 38.4562 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:43886 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43898 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43900 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:10,642] LMCache INFO:[0m Reqid: chatcmpl-8cbb032680aa6088-811caa56, Total tokens 1109, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:10,646] LMCache INFO:[0m [req_id=chatcmpl-8cbb032680aa6088-811caa56] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.2984 ms, throughput: 42.1203 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:43916 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43922 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43938 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:10,822] LMCache INFO:[0m Reqid: chatcmpl-ab3bef9a0f07c278-9aa2d35f, Total tokens 1106, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:10,826] LMCache INFO:[0m [req_id=chatcmpl-ab3bef9a0f07c278-9aa2d35f] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.2148 ms, throughput: 45.0193 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:43952 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43968 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43970 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:11,010] LMCache INFO:[0m Reqid: chatcmpl-9c3acfd49ae2cac9-ac169f71, Total tokens 1109, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:11,014] LMCache INFO:[0m [req_id=chatcmpl-9c3acfd49ae2cac9-ac169f71] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.0203 ms, throughput: 53.5981 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:43980 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43984 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:43998 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:11,179] LMCache INFO:[0m Reqid: chatcmpl-8fd31541731a0a72-82d5a6d2, Total tokens 1106, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:11,184] LMCache INFO:[0m [req_id=chatcmpl-8fd31541731a0a72-82d5a6d2] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.5422 ms, throughput: 35.4607 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:44014 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44026 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44032 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:11,415] LMCache INFO:[0m Reqid: chatcmpl-aa9b79b9879fab03-940162f4, Total tokens 1109, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:11,421] LMCache INFO:[0m [req_id=chatcmpl-aa9b79b9879fab03-940162f4] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.4520 ms, throughput: 37.6635 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:44046 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44060 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44074 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:11,598] LMCache INFO:[0m Reqid: chatcmpl-960cee83eccad6d6-99a57833, Total tokens 1109, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:11,603] LMCache INFO:[0m [req_id=chatcmpl-960cee83eccad6d6-99a57833] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.5180 ms, throughput: 36.0259 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:44082 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44084 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44090 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:11,733] LMCache INFO:[0m Reqid: chatcmpl-a9456623a17b0414-887877ec, Total tokens 1109, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:11,736] LMCache INFO:[0m [req_id=chatcmpl-a9456623a17b0414-887877ec] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.0712 ms, throughput: 51.0529 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:44100 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44106 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44120 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:11,925] LMCache INFO:[0m Reqid: chatcmpl-a8785d42e2bf5294-b3d66e18, Total tokens 1109, Inference Engine computed tokens: 16, LMCache hit tokens: 1024, need to load: 1008 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:11,929] LMCache INFO:[0m [req_id=chatcmpl-a8785d42e2bf5294-b3d66e18] Retrieved 1024 out of 1024 required tokens (from 1024 total tokens). size: 0.0547 gb, cost 1.2905 ms, throughput: 42.3757 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:44128 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44130 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44132 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44140 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44142 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44158 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:12,133] LMCache INFO:[0m Reqid: chatcmpl-812a4b70d87dd9b2-a49b5c6c, Total tokens 4096, Inference Engine computed tokens: 16, LMCache hit tokens: 768, need to load: 752 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:12,136] LMCache INFO:[0m [req_id=chatcmpl-812a4b70d87dd9b2-a49b5c6c] Retrieved 768 out of 768 required tokens (from 768 total tokens). size: 0.0410 gb, cost 0.8698 ms, throughput: 47.1531 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+[32;20m[2026-12-05 13:34:12,478] LMCache INFO:[0m [req_id=chatcmpl-812a4b70d87dd9b2-a49b5c6c] Stored 2048 out of total 2048 tokens. size: 0.1094 GB, cost 4.6128 ms, throughput: 23.7110 GB/s; offload_time: 4.5500 ms, put_time: 0.0319 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+[32;20m[2026-12-05 13:34:12,706] LMCache INFO:[0m [req_id=chatcmpl-812a4b70d87dd9b2-a49b5c6c] Stored 1280 out of total 1280 tokens. size: 0.0684 GB, cost 3.6887 ms, throughput: 18.5319 GB/s; offload_time: 3.6250 ms, put_time: 0.0278 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:44168 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44182 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44188 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44204 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44214 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44222 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:12,959] LMCache INFO:[0m Reqid: chatcmpl-917355e605d602af-92994c51, Total tokens 4096, Inference Engine computed tokens: 16, LMCache hit tokens: 768, need to load: 752 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:12,964] LMCache INFO:[0m [req_id=chatcmpl-917355e605d602af-92994c51] Retrieved 768 out of 768 required tokens (from 768 total tokens). size: 0.0410 gb, cost 1.1459 ms, throughput: 35.7944 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+[32;20m[2026-12-05 13:34:13,307] LMCache INFO:[0m [req_id=chatcmpl-917355e605d602af-92994c51] Stored 2048 out of total 2048 tokens. size: 0.1094 GB, cost 5.2958 ms, throughput: 20.6532 GB/s; offload_time: 5.2191 ms, put_time: 0.0401 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+[32;20m[2026-12-05 13:34:13,535] LMCache INFO:[0m [req_id=chatcmpl-917355e605d602af-92994c51] Stored 1280 out of total 1280 tokens. size: 0.0684 GB, cost 3.7269 ms, throughput: 18.3421 GB/s; offload_time: 3.6608 ms, put_time: 0.0320 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:44232 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44248 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44260 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44276 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44290 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44296 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44298 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:13,775] LMCache INFO:[0m Reqid: chatcmpl-852d2df720869ec4-b7f0d7f2, Total tokens 4096, Inference Engine computed tokens: 16, LMCache hit tokens: 768, need to load: 752 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:13,778] LMCache INFO:[0m [req_id=chatcmpl-852d2df720869ec4-b7f0d7f2] Retrieved 768 out of 768 required tokens (from 768 total tokens). size: 0.0410 gb, cost 0.8885 ms, throughput: 46.1612 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+[32;20m[2026-12-05 13:34:14,120] LMCache INFO:[0m [req_id=chatcmpl-852d2df720869ec4-b7f0d7f2] Stored 2048 out of total 2048 tokens. size: 0.1094 GB, cost 5.4833 ms, throughput: 19.9470 GB/s; offload_time: 5.4054 ms, put_time: 0.0358 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+[32;20m[2026-12-05 13:34:14,349] LMCache INFO:[0m [req_id=chatcmpl-852d2df720869ec4-b7f0d7f2] Stored 1280 out of total 1280 tokens. size: 0.0684 GB, cost 3.7995 ms, throughput: 17.9919 GB/s; offload_time: 3.6939 ms, put_time: 0.0661 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:44310 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44322 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44336 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44344 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:14,527] LMCache INFO:[0m Reqid: chatcmpl-ba6a15c0f5f48ccd-b8723645, Total tokens 4096, Inference Engine computed tokens: 1008, LMCache hit tokens: 768, need to load: 0 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:14,884] LMCache INFO:[0m [req_id=chatcmpl-ba6a15c0f5f48ccd-b8723645] Stored 2048 out of total 2048 tokens. size: 0.1094 GB, cost 4.8733 ms, throughput: 22.4439 GB/s; offload_time: 4.8110 ms, put_time: 0.0303 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+[32;20m[2026-12-05 13:34:15,076] LMCache INFO:[0m [req_id=chatcmpl-ba6a15c0f5f48ccd-b8723645] Stored 1280 out of total 1280 tokens. size: 0.0684 GB, cost 4.4461 ms, throughput: 15.3751 GB/s; offload_time: 4.3673 ms, put_time: 0.0383 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:44346 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44352 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44358 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44360 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44362 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44370 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44376 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:15,574] LMCache INFO:[0m Reqid: chatcmpl-b6313ba77b3f3e58-b7ca2738, Total tokens 4096, Inference Engine computed tokens: 16, LMCache hit tokens: 768, need to load: 752 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:15,578] LMCache INFO:[0m [req_id=chatcmpl-b6313ba77b3f3e58-b7ca2738] Retrieved 768 out of 768 required tokens (from 768 total tokens). size: 0.0410 gb, cost 1.0824 ms, throughput: 37.8944 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+[32;20m[2026-12-05 13:34:15,920] LMCache INFO:[0m [req_id=chatcmpl-b6313ba77b3f3e58-b7ca2738] Stored 2048 out of total 2048 tokens. size: 0.1094 GB, cost 5.3752 ms, throughput: 20.3482 GB/s; offload_time: 5.3029 ms, put_time: 0.0378 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+[32;20m[2026-12-05 13:34:16,149] LMCache INFO:[0m [req_id=chatcmpl-b6313ba77b3f3e58-b7ca2738] Stored 1280 out of total 1280 tokens. size: 0.0684 GB, cost 4.4093 ms, throughput: 15.5035 GB/s; offload_time: 4.3315 ms, put_time: 0.0393 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:44382 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44384 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44388 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44402 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44418 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:16,609] LMCache INFO:[0m Reqid: chatcmpl-aba610c6a06094bc-af6ce502, Total tokens 4096, Inference Engine computed tokens: 16, LMCache hit tokens: 768, need to load: 752 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:16,613] LMCache INFO:[0m [req_id=chatcmpl-aba610c6a06094bc-af6ce502] Retrieved 768 out of 768 required tokens (from 768 total tokens). size: 0.0410 gb, cost 1.1335 ms, throughput: 36.1840 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+[32;20m[2026-12-05 13:34:16,959] LMCache INFO:[0m [req_id=chatcmpl-aba610c6a06094bc-af6ce502] Stored 2048 out of total 2048 tokens. size: 0.1094 GB, cost 6.4884 ms, throughput: 16.8570 GB/s; offload_time: 6.3935 ms, put_time: 0.0485 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+[32;20m[2026-12-05 13:34:17,188] LMCache INFO:[0m [req_id=chatcmpl-aba610c6a06094bc-af6ce502] Stored 1280 out of total 1280 tokens. size: 0.0684 GB, cost 3.7431 ms, throughput: 18.2627 GB/s; offload_time: 3.6728 ms, put_time: 0.0307 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:44424 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44438 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:44452 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:36804 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:36818 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:36828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:17,694] LMCache INFO:[0m Reqid: chatcmpl-aed0b1f06a9d5e31-b9d67418, Total tokens 4096, Inference Engine computed tokens: 16, LMCache hit tokens: 768, need to load: 752 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:17,698] LMCache INFO:[0m [req_id=chatcmpl-aed0b1f06a9d5e31-b9d67418] Retrieved 768 out of 768 required tokens (from 768 total tokens). size: 0.0410 gb, cost 1.2180 ms, throughput: 33.6754 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+[32;20m[2026-12-05 13:34:18,039] LMCache INFO:[0m [req_id=chatcmpl-aed0b1f06a9d5e31-b9d67418] Stored 2048 out of total 2048 tokens. size: 0.1094 GB, cost 4.9425 ms, throughput: 22.1297 GB/s; offload_time: 4.8761 ms, put_time: 0.0343 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+[32;20m[2026-12-05 13:34:18,266] LMCache INFO:[0m [req_id=chatcmpl-aed0b1f06a9d5e31-b9d67418] Stored 1280 out of total 1280 tokens. size: 0.0684 GB, cost 3.2063 ms, throughput: 21.3204 GB/s; offload_time: 3.1459 ms, put_time: 0.0294 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:36834 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:36848 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:36850 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:36854 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:36856 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:18,641] LMCache INFO:[0m Reqid: chatcmpl-9e7448892657a697-9dead9ae, Total tokens 4096, Inference Engine computed tokens: 16, LMCache hit tokens: 768, need to load: 752 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:18,645] LMCache INFO:[0m [req_id=chatcmpl-9e7448892657a697-9dead9ae] Retrieved 768 out of 768 required tokens (from 768 total tokens). size: 0.0410 gb, cost 1.4945 ms, throughput: 27.4449 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+[32;20m[2026-12-05 13:34:18,989] LMCache INFO:[0m [req_id=chatcmpl-9e7448892657a697-9dead9ae] Stored 2048 out of total 2048 tokens. size: 0.1094 GB, cost 6.1033 ms, throughput: 17.9207 GB/s; offload_time: 6.0133 ms, put_time: 0.0506 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+(APIServer pid=1) INFO 12-05 13:34:19 [loggers.py:335] Engine 000: Avg prompt throughput: 2421.6 tokens/s, Avg generation throughput: 64.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 8.4%, External prefix cache hit rate: 35.3%
+[32;20m[2026-12-05 13:34:19,217] LMCache INFO:[0m [req_id=chatcmpl-9e7448892657a697-9dead9ae] Stored 1280 out of total 1280 tokens. size: 0.0684 GB, cost 4.1790 ms, throughput: 16.3577 GB/s; offload_time: 4.1082 ms, put_time: 0.0362 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:36872 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:36888 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:36890 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:36894 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:36906 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:36916 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     172.18.0.1:36926 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:19,717] LMCache INFO:[0m Reqid: chatcmpl-8789803c1dc4286c-aa5b8219, Total tokens 4096, Inference Engine computed tokens: 16, LMCache hit tokens: 768, need to load: 752 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:19,723] LMCache INFO:[0m [req_id=chatcmpl-8789803c1dc4286c-aa5b8219] Retrieved 768 out of 768 required tokens (from 768 total tokens). size: 0.0410 gb, cost 1.0601 ms, throughput: 38.6913 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+[32;20m[2026-12-05 13:34:20,065] LMCache INFO:[0m [req_id=chatcmpl-8789803c1dc4286c-aa5b8219] Stored 2048 out of total 2048 tokens. size: 0.1094 GB, cost 5.9771 ms, throughput: 18.2990 GB/s; offload_time: 5.8840 ms, put_time: 0.0410 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+[32;20m[2026-12-05 13:34:20,295] LMCache INFO:[0m [req_id=chatcmpl-8789803c1dc4286c-aa5b8219] Stored 1280 out of total 1280 tokens. size: 0.0684 GB, cost 4.0793 ms, throughput: 16.7577 GB/s; offload_time: 4.0080 ms, put_time: 0.0318 ms [3m(cache_engine.py:588:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:36938 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:36950 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:20,764] LMCache INFO:[0m Reqid: chatcmpl-a89230dc5eb393b3-85950cea, Total tokens 4135, Inference Engine computed tokens: 16, LMCache hit tokens: 4096, need to load: 4080 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:20,770] LMCache INFO:[0m [req_id=chatcmpl-a89230dc5eb393b3-85950cea] Retrieved 4096 out of 4096 required tokens (from 4096 total tokens). size: 0.2188 gb, cost 3.1693 ms, throughput: 69.0214 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:36964 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:36976 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:36992 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:20,970] LMCache INFO:[0m Reqid: chatcmpl-9101197c2e331247-bf3e27b2, Total tokens 4143, Inference Engine computed tokens: 16, LMCache hit tokens: 4096, need to load: 4080 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:20,978] LMCache INFO:[0m [req_id=chatcmpl-9101197c2e331247-bf3e27b2] Retrieved 4096 out of 4096 required tokens (from 4096 total tokens). size: 0.2188 gb, cost 4.2134 ms, throughput: 51.9178 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:37002 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:37012 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:37014 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:21,132] LMCache INFO:[0m Reqid: chatcmpl-953a62b2d4f22be4-b9ad7781, Total tokens 4181, Inference Engine computed tokens: 16, LMCache hit tokens: 4096, need to load: 4080 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:21,142] LMCache INFO:[0m [req_id=chatcmpl-953a62b2d4f22be4-b9ad7781] Retrieved 4096 out of 4096 required tokens (from 4096 total tokens). size: 0.2188 gb, cost 6.9545 ms, throughput: 31.4544 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:37016 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:37020 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:37034 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:21,363] LMCache INFO:[0m Reqid: chatcmpl-bd5d319209bcae06-b0829464, Total tokens 4179, Inference Engine computed tokens: 2128, LMCache hit tokens: 4096, need to load: 1968 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:21,368] LMCache INFO:[0m [req_id=chatcmpl-bd5d319209bcae06-b0829464] Retrieved 2048 out of 2048 required tokens (from 4096 total tokens). size: 0.1094 gb, cost 1.7526 ms, throughput: 62.4077 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:37040 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:37048 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:37056 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:21,582] LMCache INFO:[0m Reqid: chatcmpl-a2790321ab0c3fa0-8fd3b01b, Total tokens 4176, Inference Engine computed tokens: 16, LMCache hit tokens: 4096, need to load: 4080 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:21,590] LMCache INFO:[0m [req_id=chatcmpl-a2790321ab0c3fa0-8fd3b01b] Retrieved 4096 out of 4096 required tokens (from 4096 total tokens). size: 0.2188 gb, cost 3.8271 ms, throughput: 57.1588 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:37070 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:37078 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:37086 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:21,724] LMCache INFO:[0m Reqid: chatcmpl-a3e867ce91b138bd-91547f92, Total tokens 4181, Inference Engine computed tokens: 16, LMCache hit tokens: 4096, need to load: 4080 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:21,729] LMCache INFO:[0m [req_id=chatcmpl-a3e867ce91b138bd-91547f92] Retrieved 4096 out of 4096 required tokens (from 4096 total tokens). size: 0.2188 gb, cost 2.7392 ms, throughput: 79.8595 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:37088 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:37098 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:37102 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:21,911] LMCache INFO:[0m Reqid: chatcmpl-a90ddccb991c42d1-96bd79a8, Total tokens 4163, Inference Engine computed tokens: 16, LMCache hit tokens: 4096, need to load: 4080 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:21,923] LMCache INFO:[0m [req_id=chatcmpl-a90ddccb991c42d1-96bd79a8] Retrieved 4096 out of 4096 required tokens (from 4096 total tokens). size: 0.2188 gb, cost 4.0243 ms, throughput: 54.3578 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:37116 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:37132 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:37148 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:22,227] LMCache INFO:[0m Reqid: chatcmpl-bd3e940b3824fd3c-9d170817, Total tokens 4179, Inference Engine computed tokens: 16, LMCache hit tokens: 4096, need to load: 4080 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:22,234] LMCache INFO:[0m [req_id=chatcmpl-bd3e940b3824fd3c-9d170817] Retrieved 4096 out of 4096 required tokens (from 4096 total tokens). size: 0.2188 gb, cost 3.4552 ms, throughput: 63.3098 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:37164 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:37180 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.18.0.1:37184 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[32;20m[2026-12-05 13:34:22,437] LMCache INFO:[0m Reqid: chatcmpl-bf08131e5302dac8-89847b23, Total tokens 4144, Inference Engine computed tokens: 16, LMCache hit tokens: 4096, need to load: 4080 [3m(vllm_v1_adapter.py:1476:lmcache.integration.vllm.vllm_v1_adapter)[0m
+[32;20m[2026-12-05 13:34:22,445] LMCache INFO:[0m [req_id=chatcmpl-bf08131e5302dac8-89847b23] Retrieved 4096 out of 4096 required tokens (from 4096 total tokens). size: 0.2188 gb, cost 4.8182 ms, throughput: 45.4010 GB/s; [3m(cache_engine.py:985:lmcache.v1.cache_engine)[0m
+INFO:     172.18.0.1:37194 - "GET /metrics HTTP/1.1" 200 OK
