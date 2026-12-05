@@ -310,3 +310,23 @@ Namespaces `tenant-a` and `tenant-b` with their PVCs (vLLM scaled to 0).
 ## 2026-11-26 — Freeze
 - Final pass on the README's limitations; dates of the model-fetch work and the grading added to the introduction. No new experiments or measurements.
 - Not done and left as is: the injection runs other than I4 have no human verdict; the leftovers listed above (Docker volumes, Apptainer files, PVCs, enabled Slurm services) were not removed.
+
+## 2026-12-05 — KV-cache tier experiment (resumed sessions): setup
+
+Question: does keeping an evicted session's KV cache in host RAM or on local disk make a resumed turn faster than recomputing it? A scaled-down relative of tiered KV storage ideas, not an implementation of any of them.
+
+### Read first (no host changes)
+- Docker Desktop was not running, so the pinned image was inspected through the running k3s pod (`kubectl -n llm-inference exec deploy/vllm -- ...`), which uses the same digest. Nothing in the pod or cluster was changed.
+- `vllm --version`: 0.32.0. `pip list` in the image: lmcache 0.5.6, torch 2.13.0+cu130, transformers 5.19.0. **LMCache is already in the pinned image, so the image is not changed.**
+- `vllm serve --help=all` (saved outside the repo): `--kv-offloading-backend {lmcache,native}`, `--kv-offloading-size` (GiB), `--kv-transfer-config`, `--enable-prompt-tokens-details`, `--kv-cache-memory-bytes`, `--enable-prefix-caching` (default None).
+- Source read in the image: `vllm/config/vllm.py` turns `--kv-offloading-backend native` into `OffloadingConnector` with `cpu_bytes_to_use`; **`--kv-offloading-backend lmcache` selects `LMCacheMPConnector`, which needs a separate LMCache server process.** The single-process `LMCacheConnectorV1` is also registered (`kv_transfer_config` route) and is configured by `LMCACHE_*` environment variables (names from `lmcache/v1/config.py`: `local_cpu`, `max_local_cpu_size`, `local_disk`, `max_local_disk_size`, `chunk_size` default 256). The arms A3 and A4 use the single-process route; this is untested until the smoke run.
+- Chat requests have a `cache_salt` field (`vllm/entrypoints/openai/chat_completion/protocol.py`).
+- The running pod's startup log shows `enable_prefix_caching=True` (prefix caching is on without a flag) and `GPU KV cache size: 116,016 tokens` at utilisation 0.80.
+- Live `/metrics`: `vllm:prefix_cache_queries/hits_total`, `vllm:external_prefix_cache_queries/hits_total` and `vllm:prompt_tokens_by_source_total{source=local_compute|local_cache_hit|external_kv_transfer}`. The last one is used to prove where each resumed turn's tokens came from. `/tokenize` accepts `messages`.
+- Model config: 28 layers, 4 KV heads, head dim 128 (3584/28), float16 -> 2 x 28 x 4 x 128 x 2 = 57,344 bytes per token.
+- Machine: 15,513 MiB RAM visible to WSL2, 6,848 MiB available, 4 GiB swap; ext4 root with 844 GiB free. This is why every arm uses a fixed 1 GiB GPU KV cache (about 18,720 tokens): 2x capacity is then about 2 GiB of host memory at L=4096, instead of about 14 GiB.
+
+### Written (not yet run)
+- `benchmark/session_bench.py` and `benchmark/tests/test_session_bench.py` (12 new tests; 29 benchmark tests pass). `bench.py` is not changed.
+- `docker/compose.offload.yaml` (arms a0 to a4, port 8010, own container names, fixed KV cache and `--max-model-len 4608`), `scripts/kv-offload/run-arm.sh`, `scripts/kv-offload/preflight.py`.
+- Existing configs, results and `docker/compose.yaml` untouched.
