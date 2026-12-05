@@ -372,3 +372,24 @@ Data: `results/kv-offload/smoke/` (A1, A0, A2, A3, A4) and `results/kv-offload/s
 - d2 shows that even turn 1 (which includes the 16-token template block shared by all sessions) is wrong when LMCache serves small chunks, so loading from the tier alters outputs independently of how long the resumed prompt is.
 - Not tried (time box used, about 45 min): LMCache multi-process mode (`--kv-offloading-backend lmcache`, needs a separate LMCache server process), `LMCACHE_SAVE_DECODE_CACHE`, `PYTHONHASHSEED`, a different LMCache version (would need an image change, which is not allowed).
 - Conclusion: no variant tried made the LMCache arms' outputs match A0/A1. A3 and A4 will be reported as "faster, but the resumed answers differ from recomputing", with the mismatch counts next to every number, and not as like-for-like with A0/A1/A2.
+
+### Full run (2026-12-05, started after the user chose "full experiment on all five arms (A0-A4)")
+
+- Disk tier emptied first with a throwaway container (`find /d -mindepth 1 -delete` in the pinned image, mounted on `~/kv-offload-disk`), no sudo, so A4 starts with no files from the smoke runs.
+- Command: `scripts/kv-offload/run-arm.sh <arm> --runs 5 --lengths 1024 2048 4096 --seed 1000` for a0, a1, a2, a3, a4 in that order, one fresh server each, same seeds in every arm. Output: `results/kv-offload/<arm>/`.
+
+### Full run results (2026-12-05, 16:22 to 16:59 UTC, about 37 minutes)
+
+- All five arms finished without a failure: `results/kv-offload/a0` to `a4`, 5 runs x L in {1024, 2048, 4096}, same seeds in every arm. Seconds to healthy: A0 178, A1 36, A2 41, A3 77, A4 125 (the 41-minute A4 start of the smoke run did not recur).
+- Resumed-turn TTFT p50, mean of 5 runs [95% interval] (from `across_runs`):
+  - A0 recompute: 0.196 [0.193, 0.200] / 0.369 [0.368, 0.370] / 0.732 [0.731, 0.733] s at L = 1024 / 2048 / 4096.
+  - A1 GPU prefix cache only: 0.192 / 0.376 / 0.734 s (about 18%, 9%, 9% of tokens still on the GPU, none from a tier).
+  - A2 native CPU offload: 0.062 [0.057, 0.067] / 0.074 [0.065, 0.083] / 0.099 [0.087, 0.110] s; tier share of prompt tokens 0.75 / 0.87 / 0.89.
+  - A3 LMCache CPU: 0.043 [0.040, 0.045] / 0.043 [0.033, 0.054] / 0.041 [0.040, 0.042] s.
+  - A4 LMCache disk (CPU buffer 0.5 GiB): 0.044 [0.034, 0.055] / 0.069 [0.048, 0.090] / 0.063 [0.053, 0.074] s.
+  - Per-request hit classes: A2 to A4 have 140/170, 82/90, 43/45 tier hits and 0 misses; A0 and A1 recompute every resumed turn that is not a GPU hit.
+- Outputs compared with A0 (temperature 0, differing answers / compared). Noise floor first: A1, which only has GPU prefix hits, differs from A0 in turn 1 in 20/170, 3/90, 3/45 sessions and on the resumed turn in 19/170, 7/90, 2/45.
+  - A2: turn 1 20/170, 3/90, 3/45; resumed 20/170, 3/90, 2/45 (at the noise floor).
+  - A3: turn 1 17/170, 4/90, 2/45; **resumed 137/170, 79/90, 41/45**.
+  - A4: turn 1 17/170, 5/90, 2/45; **resumed 137/170, 79/90, 41/45**.
+  - The turn-1 differences between arms that cache nothing at that point show that temperature-0 answers are not bit-stable across server starts and batch shapes in this setup; the LMCache resumed-turn mismatch rate is far above it.
