@@ -454,3 +454,8 @@ Data: `results/kv-offload/smoke/` (A1, A0, A2, A3, A4) and `results/kv-offload/s
 ### Cleanup after items 1 to 4 (2026-12-05)
 
 - Arm containers `llm-lab-kvoff-*` removed, `~/kv-offload-disk` emptied with a throwaway container, k3s `llm-inference/vllm` scaled back to 1 (rollout reported success). Item 5 (concurrent load, a full-size GPU cache, a model with another attention type) was not started: each is a new experiment and needs decisions (a new model would have to be downloaded; a full-size cache cannot be overflowed 2x in 6.9 GiB of free host RAM).
+
+## 2026-12-05: documentation update
+
+- Added `docs/architecture.md` (Mermaid diagrams: lab overview, repo layers, KV tier placement per arm, workload sequence, cross-tenant check, file roles, limits). Linked from the README intro and repo table; added a small data-flow diagram to the KV-cache section. No numbers added; no results touched.
+- `make render-check test lint` passed.

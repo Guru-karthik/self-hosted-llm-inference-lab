@@ -4,7 +4,7 @@ A small, measured study of serving an open-weight LLM on a single consumer GPU: 
 
 This is a learning/portfolio project for AI-infrastructure platform engineering. It is **not** a production platform, and the [limitations](#limitations) and [what I did not do](#what-i-did-not-do) sections are part of the result.
 
-A shorter read: the [technical report](docs/report.md) (question, method, results with confidence intervals, threats to validity and a reference architecture sketch).
+More diagrams (layers, KV-cache tiers, workload sequence, cross-tenant check): [docs/architecture.md](docs/architecture.md). A shorter read: the [technical report](docs/report.md) (question, method, results with confidence intervals, threats to validity and a reference architecture sketch).
 
 ## What is in the repo
 
@@ -25,7 +25,7 @@ A shorter read: the [technical report](docs/report.md) (question, method, result
 | `mcp/eval/` | Labelled fault injection, runner, score sheets, prompt-injection cases |
 | `benchmark/session_bench.py`, `benchmark/tenant_timing.py`, `docker/compose.offload.yaml`, `scripts/kv-offload/`, `results/kv-offload/` | KV-cache tier experiment: resumed-session workload, cross-tenant timing check, one Compose profile per arm, preflight and storage-facts scripts, results and manifest |
 | `scripts/render-results.py` | Generates the benchmark tables of this README and the report from `results/` |
-| `docs/` | [Technical report](docs/report.md); [pod download problem](docs/pod-network-download-issue.md); [model requests](docs/model-requests.md); design notes (not built) on [Slurm and Kubernetes sharing GPUs](docs/slurm-vs-kubernetes.md) and on [federation, tenant observability and identity](docs/federation-and-tenant-observability.md) |
+| `docs/` | [Architecture and diagrams](docs/architecture.md); [technical report](docs/report.md); [pod download problem](docs/pod-network-download-issue.md); [model requests](docs/model-requests.md); design notes (not built) on [Slurm and Kubernetes sharing GPUs](docs/slurm-vs-kubernetes.md) and on [federation, tenant observability and identity](docs/federation-and-tenant-observability.md) |
 | `.github/workflows/ci.yaml`, `Makefile` | CI (yamllint, pytest, kubeconform, helm lint) and reproduction targets |
 | `LOG.md` | Chronological lab notebook |
 
@@ -406,6 +406,16 @@ Single node, so no node selection, topology, or multi-node jobs; no MPI (the PMI
 **Question.** When a chat session is resumed after its KV cache was pushed out of GPU memory, is it faster to reload the cache from host RAM or local disk than to recompute the whole prompt? This is a scaled-down relative of a tiered KV store idea, **not an implementation of one**. Measured on 2026-12-05 with the same pinned vLLM 0.32.0 image (LMCache 0.5.6 is already in it, so the image is unchanged) and Qwen2.5-7B-Instruct-AWQ, dense attention. Files: [`benchmark/session_bench.py`](benchmark/session_bench.py), [`docker/compose.offload.yaml`](docker/compose.offload.yaml), [`scripts/kv-offload/`](scripts/kv-offload/), [`results/kv-offload/`](results/kv-offload/) (with a [manifest](results/kv-offload/manifest.json) of versions, flags, seeds and checksums).
 
 **Method.** The GPU KV cache is fixed at 1 GiB in every arm (18,720 tokens), because host RAM (about 6.9 GiB available) could not hold twice the default cache. Each run creates enough unique, seeded sessions of L tokens (L = 1,024, 2,048, 4,096; 34, 18 and 9 sessions) to need about twice that capacity, sends turn 1 of every session, then resumes them in random order, **one request at a time**, reading vLLM's per-source prompt-token counters before and after each request, so a "tier hit" is proven by `external_kv_transfer` tokens and not by speed. Five runs per arm and length (seeds 1001 to 1005, the same in every arm), a fresh server start per arm, temperature 0. Arms: A0 prefix caching off; A1 GPU prefix cache only; A2 vLLM's built-in CPU offload (3 GiB); A3 LMCache in-process connector with CPU RAM (3 GiB); A4 LMCache with a CPU buffer of 0.5 GiB and a local disk tier (8 GiB, on the WSL ext4 disk).
+
+```mermaid
+flowchart LR
+  W["session_bench.py<br/>turn 1, then resumed turn"] -->|OpenAI API| V["vLLM 0.32.0<br/>GPU KV cache 1 GiB"]
+  V <-->|"A2 native / A3 LMCache"| R["Host RAM tier"]
+  V <-->|"A4 LMCache"| D[("Local disk tier")]
+  V -->|"/metrics: tokens by source"| W
+```
+
+More detail (sequence diagrams, arm table, file roles) in [docs/architecture.md](docs/architecture.md).
 
 <!-- BEGIN generated: kv-offload -->
 | Arm | Context (tokens) | Resumed turns served from a tier | Prompt tokens from tier | Prompt tokens from GPU cache | Resumed-turn TTFT p50 (s), mean ± 95% CI of 5 runs | E2E p50 (s) | Turn-1 answers differing from A0 | Resumed answers differing from A0 |
