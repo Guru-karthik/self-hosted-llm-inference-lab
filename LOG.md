@@ -417,3 +417,9 @@ Data: `results/kv-offload/smoke/` (A1, A0, A2, A3, A4) and `results/kv-offload/s
   - They persist after the request and after the server stops (8 files after `compose stop`).
   - They are not reused after a restart: the same prompt after the second start had 0 external-transfer tokens (`vllm:prompt_tokens_by_source` external 0, local compute 2,048) and the folder grew from 8 to 16 files. Likely cause: LMCache warned `PYTHONHASHSEED` is unset, so chunk hashes differ between processes; not tested with the variable set. The "LMCache hit tokens" list in the script output is cumulative over the reused container's log and is not used.
   - Cleanup: the files stay until removed; they can only be removed by root or, as done here, with a throwaway container that mounts the folder.
+
+### Write-up (2026-12-05)
+
+- `scripts/render-results.py`: three new generated tables (`kv-offload`, `kv-offload-security`, `kv-offload-breakeven`), all computed from `results/kv-offload/`; test added in `benchmark/tests/test_render.py`. README section "Resumed sessions and KV-cache tiers", report section 4.8 and the "Measured and not measured" row, repo-map row, intro lines, Limitations and "What I did not do" entries, Makefile targets (`kv-offload-preflight`, `kv-offload-arm`, `kv-offload-security`, `kv-offload-manifest`, new only).
+- `scripts/kv-offload/make-manifest.py` wrote `results/kv-offload/manifest.json` (versions, flags and LMCache environment per arm, seeds, tier sizes, checksums of the result files).
+- Caveats written into the README and report: A3/A4 answers differ from A0; A4 is not a cold-disk measurement (page cache not droppable without sudo); the B-vs-A salt result for LMCache is from 20 pairs of one length.
