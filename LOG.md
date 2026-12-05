@@ -358,3 +358,17 @@ Data: `results/kv-offload/smoke/` (A1, A0, A2, A3, A4) and `results/kv-offload/s
 - Read from the pinned image (`lmcache.v1.config`): options exist for `save_unfull_chunk` (default False), `save_decode_cache` (False), `pre_caching_hash_algorithm` ("builtin"), `use_layerwise` (False), `min_retrieve_tokens` (0), `chunk_size` (256). `vllm serve --help=all` has `--disable-hybrid-kv-cache-manager` and `--no-async-scheduling`.
 - Facts from the A3n smoke log: the connector already switches the hybrid KV cache manager off ("Turning off hybrid kv cache manager because `--kv-transfer-config` selects a KV connector that does not support it"); WSL2 gives "Pinned memory is not available on this platform; falling back to device memory for UVA buffers" (vLLM's own buffers; whether LMCache's CPU buffer is pinned is not known); LMCache warns that `PYTHONHASHSEED` is unset (this only affects hashing across processes, so it cannot explain a mismatch within one server).
 - New diagnostic variants (compose profiles d1 to d3, each A3n plus ONE change; `scripts/kv-offload/run-arm.sh` accepts them): d1 = `--no-async-scheduling`; d2 = `LMCACHE_CHUNK_SIZE=16` (vLLM block size); d3 = `LMCACHE_USE_LAYERWISE=True`. Each runs L=4096, 1 run, seed 1000, compared against the smoke2 A1 outputs. Data: `results/kv-offload/smoke3/`.
+- **Results (L=4096, 1 run, seed 1000, 9 sessions, outputs compared with the smoke2 A1 run; data in `results/kv-offload/smoke3/`)**:
+
+  | Variant (A3n plus one change) | Turn-1 answers differ | Resumed-turn answers differ | Tier share of tokens | Resumed TTFT p50 |
+  |---|---|---|---|---|
+  | d1 `--no-async-scheduling` | 0 of 9 | 9 of 9 | 0.98 | 0.041 s |
+  | d2 `LMCACHE_CHUNK_SIZE=16` | 8 of 9 | 9 of 9 | 0.98 | 0.118 s |
+  | d3 `LMCACHE_USE_LAYERWISE=True` | server died on the first request | n/a | n/a | n/a |
+  | d4 `--attention-backend TRITON_ATTN` | 0 of 9 | 9 of 9 | 0.98 | 0.060 s |
+
+- d3 failure: LMCache `assert_is_vllm_mla_or_flash_attn_or_flash_infer(engine_kv_format)` raised AssertionError in the engine (layerwise mode does not accept this KV layout); the engine died. The log is `results/kv-offload/smoke3/d3/server.log`.
+- Observed (not proven to be the cause): in every run LMCache logs `Engine KV Format: NL_X_NB_BS_NH_CS`, `shape=(1170, 16, 4, 256)`, i.e. vLLM 0.32 registers K and V fused in one tensor per layer (last axis 256 = 2 x head size 128). LMCache 0.5.6 has a spec for this layout, so a plain "unsupported" is not the explanation. Changing the attention backend did not change the layout.
+- d2 shows that even turn 1 (which includes the 16-token template block shared by all sessions) is wrong when LMCache serves small chunks, so loading from the tier alters outputs independently of how long the resumed prompt is.
+- Not tried (time box used, about 45 min): LMCache multi-process mode (`--kv-offloading-backend lmcache`, needs a separate LMCache server process), `LMCACHE_SAVE_DECODE_CACHE`, `PYTHONHASHSEED`, a different LMCache version (would need an image change, which is not allowed).
+- Conclusion: no variant tried made the LMCache arms' outputs match A0/A1. A3 and A4 will be reported as "faster, but the resumed answers differ from recomputing", with the mismatch counts next to every number, and not as like-for-like with A0/A1/A2.

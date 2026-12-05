@@ -1,0 +1,314 @@
+{
+  "arm": "d1",
+  "generated_at_utc": "2026-12-05T16:04:39.271481+00:00",
+  "base_url": "http://localhost:8010/v1",
+  "model": "qwen2.5-7b-awq",
+  "gpu_devices": [
+    {
+      "name": "NVIDIA GeForce RTX 5070 Ti",
+      "memory_total": "16303 MiB",
+      "driver_version": "610.88"
+    }
+  ],
+  "peak_vram_mib": 8277,
+  "settings": {
+    "lengths": [
+      4096
+    ],
+    "runs": 1,
+    "seed": 1000,
+    "sessions_override": 0,
+    "gpu_kv_tokens": 18720,
+    "output_tokens": 64,
+    "cache_salt_used": false
+  },
+  "levels": [
+    {
+      "runs": 1,
+      "run_summaries": [
+        {
+          "requests": 9,
+          "ok": 9,
+          "ttft_p50_seconds": 0.041378652000275906,
+          "ttft_p95_seconds": 0.05465670199919259,
+          "e2e_p50_seconds": 0.17585019400212332,
+          "source_tokens": {
+            "local_compute": 765.0,
+            "local_cache_hit": 0.0,
+            "external_kv_transfer": 36864.0
+          },
+          "requests_with_tier_hit": 9,
+          "tier_hit_share": 0.9796699354221479,
+          "gpu_hit_share": 0.0,
+          "recomputed_share": 0.020330064577852188,
+          "run": 1,
+          "seed": 1001,
+          "sessions": 9,
+          "turn1_seconds": 11.277257401998213,
+          "capacity_exceeded_by": 2.019230769230769
+        }
+      ],
+      "across_runs": {
+        "ttft_p50_seconds": {
+          "n": 1,
+          "mean": 0.041378652000275906,
+          "std": null,
+          "ci95_low": null,
+          "ci95_high": null
+        },
+        "e2e_p50_seconds": {
+          "n": 1,
+          "mean": 0.17585019400212332,
+          "std": null,
+          "ci95_low": null,
+          "ci95_high": null
+        },
+        "tier_hit_share": {
+          "n": 1,
+          "mean": 0.9796699354221479,
+          "std": null,
+          "ci95_low": null,
+          "ci95_high": null
+        },
+        "gpu_hit_share": {
+          "n": 1,
+          "mean": 0.0,
+          "std": null,
+          "ci95_low": null,
+          "ci95_high": null
+        },
+        "recomputed_share": {
+          "n": 1,
+          "mean": 0.020330064577852188,
+          "std": null,
+          "ci95_low": null,
+          "ci95_high": null
+        }
+      },
+      "ttft_by_hit_type": {
+        "tier_hit": {
+          "n": 9,
+          "ttft_p50_seconds": 0.041378652000275906
+        },
+        "gpu_hit": {
+          "n": 0,
+          "ttft_p50_seconds": null
+        },
+        "mixed_hit": {
+          "n": 0,
+          "ttft_p50_seconds": null
+        },
+        "miss": {
+          "n": 0,
+          "ttft_p50_seconds": null
+        }
+      },
+      "length": 4096,
+      "sessions_per_run": 9,
+      "requests": [
+        {
+          "ttft_seconds": 0.05465670199919259,
+          "text": "I would first check the beginning of the passage to identify any clear topics or main ideas.",
+          "prompt_tokens": 4181,
+          "completion_tokens": 19,
+          "cached_tokens": 4096,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.20145722099914565,
+          "length": 4096,
+          "run": 1,
+          "session": 2,
+          "position": 0,
+          "turn1_prompt_tokens": 4096,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 0.0,
+            "external_kv_transfer": 4096.0
+          }
+        },
+        {
+          "ttft_seconds": 0.04127768499893136,
+          "text": "I would first first whether of the the to find any clear topics or themes presented.",
+          "prompt_tokens": 4181,
+          "completion_tokens": 18,
+          "cached_tokens": 4096,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.17585019400212332,
+          "length": 4096,
+          "run": 1,
+          "session": 1,
+          "position": 1,
+          "turn1_prompt_tokens": 4096,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 0.0,
+            "external_kv_transfer": 4096.0
+          }
+        },
+        {
+          "ttft_seconds": 0.04039793699848815,
+          "text": "I would check for any clear topic text to understand main subject or topic.",
+          "prompt_tokens": 4181,
+          "completion_tokens": 16,
+          "cached_tokens": 4096,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.15960002199790324,
+          "length": 4096,
+          "run": 1,
+          "session": 5,
+          "position": 2,
+          "turn1_prompt_tokens": 4096,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 0.0,
+            "external_kv_transfer": 4096.0
+          }
+        },
+        {
+          "ttft_seconds": 0.043620526001177495,
+          "text": "I would first check for the sentences or sentence structure idea or topic being discussed.",
+          "prompt_tokens": 4181,
+          "completion_tokens": 17,
+          "cached_tokens": 4096,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.1727797429994098,
+          "length": 4096,
+          "run": 1,
+          "session": 7,
+          "position": 3,
+          "turn1_prompt_tokens": 4096,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 0.0,
+            "external_kv_transfer": 4096.0
+          }
+        },
+        {
+          "ttft_seconds": 0.04507643000033568,
+          "text": "I would first for the overall coherence and logical structure first.",
+          "prompt_tokens": 4181,
+          "completion_tokens": 13,
+          "cached_tokens": 4096,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.1412669220007956,
+          "length": 4096,
+          "run": 1,
+          "session": 4,
+          "position": 4,
+          "turn1_prompt_tokens": 4096,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 0.0,
+            "external_kv_transfer": 4096.0
+          }
+        },
+        {
+          "ttft_seconds": 0.04088852099812357,
+          "text": "I would first check for a the the text structure of the paragraph.",
+          "prompt_tokens": 4181,
+          "completion_tokens": 15,
+          "cached_tokens": 4096,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.15260875499734539,
+          "length": 4096,
+          "run": 1,
+          "session": 8,
+          "position": 5,
+          "turn1_prompt_tokens": 4096,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 0.0,
+            "external_kv_transfer": 4096.0
+          }
+        },
+        {
+          "ttft_seconds": 0.041378652000275906,
+          "text": "I would first for a clear main topic is describing a series of actions and states, ensuring there's a coherent subject and verb.",
+          "prompt_tokens": 4181,
+          "completion_tokens": 27,
+          "cached_tokens": 4096,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.24912384799972642,
+          "length": 4096,
+          "run": 1,
+          "session": 6,
+          "position": 6,
+          "turn1_prompt_tokens": 4096,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 0.0,
+            "external_kv_transfer": 4096.0
+          }
+        },
+        {
+          "ttft_seconds": 0.03972767099912744,
+          "text": "I would first check for the subject and verb to understand the series of actions and states being described.",
+          "prompt_tokens": 4181,
+          "completion_tokens": 21,
+          "cached_tokens": 4096,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.19481355599782546,
+          "length": 4096,
+          "run": 1,
+          "session": 3,
+          "position": 7,
+          "turn1_prompt_tokens": 4096,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 0.0,
+            "external_kv_transfer": 4096.0
+          }
+        },
+        {
+          "ttft_seconds": 0.04144869599986123,
+          "text": "I would first first if the passage contains and object the main action or state being described.",
+          "prompt_tokens": 4181,
+          "completion_tokens": 19,
+          "cached_tokens": 4096,
+          "success": true,
+          "error": null,
+          "e2e_seconds": 0.1826414700008172,
+          "length": 4096,
+          "run": 1,
+          "session": 0,
+          "position": 8,
+          "turn1_prompt_tokens": 4096,
+          "source_tokens": {
+            "local_compute": 85.0,
+            "local_cache_hit": 0.0,
+            "external_kv_transfer": 4096.0
+          }
+        }
+      ],
+      "outputs": {
+        "1:2": "I would first check the beginning of the passage to identify any clear topics or main ideas.",
+        "1:1": "I would first first whether of the the to find any clear topics or themes presented.",
+        "1:5": "I would check for any clear topic text to understand main subject or topic.",
+        "1:7": "I would first check for the sentences or sentence structure idea or topic being discussed.",
+        "1:4": "I would first for the overall coherence and logical structure first.",
+        "1:8": "I would first check for a the the text structure of the paragraph.",
+        "1:6": "I would first for a clear main topic is describing a series of actions and states, ensuring there's a coherent subject and verb.",
+        "1:3": "I would first check for the subject and verb to understand the series of actions and states being described.",
+        "1:0": "I would first first if the passage contains and object the main action or state being described."
+      },
+      "turn1_outputs": {
+        "1:0": "The passage appears to be a complex, run-on sentence that attempts to describe various actions and states in a disjointed manner, making it challenging to extract a single coherent idea. However, if I were to summarize it in one sentence, I would say:\n\n\"The text describes a series of interconnected actions and states involving people,",
+        "1:1": "The passage appears to be a complex, run-on sentence that attempts to describe various actions and states in a disjointed manner, making it challenging to summarize concisely. However, if I were to attempt a summary, I would say:\n\n\"The text describes a series of interconnected actions and states involving people and objects, expressed",
+        "1:2": "The passage appears to be a complex, fragmented text that seems to describe various actions and interactions in a narrative style, but lacks clear context or coherence. Summarizing it in one sentence is challenging due to its disjointed nature, but I can attempt to capture the essence: The text describes a series of actions and interactions",
+        "1:3": "The passage appears to be a complex, repetitive text that seems to describe various actions and states in a disjointed manner, making it challenging to extract a single coherent sentence. However, if I were to summarize it in one sentence, I would say:\n\n\"The text describes a series of actions and states involving people and objects in",
+        "1:4": "The passage appears to be a complex, run-on sentence with numerous repetitions and grammatical issues, making it challenging to extract a clear meaning. However, based on the content and structure, it seems to be describing various actions and events in a chaotic manner. A summary in one sentence could be:\n\n\"The text describes a series",
+        "1:5": "The passage appears to be a complex, run-on sentence that attempts to describe various actions and events in a disjointed manner, making it challenging to extract a single coherent idea. However, if I were to summarize it in one sentence, I would say:\n\n\"The text describes a series of actions and events involving people and objects",
+        "1:6": "The passage appears to be a complex, run-on sentence that attempts to describe various actions and states in a disjointed manner, making it challenging to extract a single coherent idea. However, if I were to summarize it in one sentence, I would say:\n\n\"The text describes a series of interconnected actions and states involving people,",
+        "1:7": "The passage appears to be a complex, run-on sentence that attempts to describe various actions and events in a disjointed manner, making it challenging to summarize concisely. However, if I were to attempt a summary, I would say:\n\n\"The text describes a series of actions and events involving people and objects in a chaotic",
+        "1:8": "The passage appears to be a complex, fragmented text that discusses various actions and states related to people and objects, but it lacks clear structure or coherence. Summarizing it in one sentence is challenging due to its disjointed nature, but I can attempt to capture the essence: The text describes a series of actions and states"
+      }
+    }
+  ]
+}

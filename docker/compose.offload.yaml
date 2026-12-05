@@ -239,6 +239,38 @@ services:
       - '{"kv_connector":"LMCacheConnectorV1","kv_role":"kv_both"}'
 
 
+  # d4 (diagnostic for the LMCache output mismatch, not one of the five planned arms): A3n with ONE change: --attention-backend TRITON_ATTN
+  d4:
+    <<: *vllm
+    container_name: llm-lab-kvoff-d4
+    profiles: [d4]
+    environment:
+      HF_HUB_OFFLINE: "1"
+      LMCACHE_CHUNK_SIZE: "256"
+      LMCACHE_LOCAL_CPU: "True"
+      LMCACHE_MAX_LOCAL_CPU_SIZE: "3"
+    command:
+      - --model
+      - Qwen/Qwen2.5-7B-Instruct-AWQ
+      - --served-model-name
+      - qwen2.5-7b-awq
+      - --quantization
+      - awq
+      - --max-model-len
+      - "4608"
+      - --kv-cache-memory-bytes
+      - "1073741824"
+      - --max-num-seqs
+      - "8"
+      - --enable-prompt-tokens-details
+      - --no-enable-prefix-caching
+      - --attention-backend
+      - TRITON_ATTN
+      - --kv-transfer-config
+      - '{"kv_connector":"LMCacheConnectorV1","kv_role":"kv_both"}'
+
+
+
   # A4: LMCache with a local disk tier. The CPU buffer is kept small so that the resumed
   # sessions have to come from disk; its size is part of the recorded configuration.
   a4:
