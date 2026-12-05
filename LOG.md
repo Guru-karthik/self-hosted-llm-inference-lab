@@ -393,3 +393,7 @@ Data: `results/kv-offload/smoke/` (A1, A0, A2, A3, A4) and `results/kv-offload/s
   - A3: turn 1 17/170, 4/90, 2/45; **resumed 137/170, 79/90, 41/45**.
   - A4: turn 1 17/170, 5/90, 2/45; **resumed 137/170, 79/90, 41/45**.
   - The turn-1 differences between arms that cache nothing at that point show that temperature-0 answers are not bit-stable across server starts and batch shapes in this setup; the LMCache resumed-turn mismatch rate is far above it.
+
+### Phase 3: cross-tenant timing (2026-12-05)
+
+- New `benchmark/tenant_timing.py` (+ `benchmark/tests/test_tenant_timing.py`); `scripts/kv-offload/run-arm.sh` runs it with `RUNNER=tenant_timing OUT=results/kv-offload/security`. Per pair: tenant A sends a unique 2,048-token prompt P; for the "tier" cases unique filler prompts totalling 1.5x the GPU cache follow (so only a CPU/disk tier can still hold P); tenant B sends P (shared), then a fresh prompt of the same length (control); tenant A sends P again (positive control). 20 pairs per case, cases no salt / salt (A and B use different `cache_salt` values) x GPU-resident / tier-only, `max_tokens` 1, hits judged from the by-source counters (at least half the prompt tokens), full TTFTs saved. Arms: A1 (no tier, baseline), A2, A3. Nothing is read back and no prompt is reconstructed.

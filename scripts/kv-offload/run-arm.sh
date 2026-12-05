@@ -55,7 +55,13 @@ echo "$(( $(date +%s) - start ))" >"$out/seconds_to_healthy.txt"
 echo "$capacity" >"$out/gpu_kv_tokens.txt"
 
 cd "$repo"
-"$py" -m benchmark.session_bench run --arm "$arm" --base-url http://localhost:8010/v1 \
-  --model qwen2.5-7b-awq --gpu-kv-tokens "$capacity" --output-dir "${OUT:-$repo/results/kv-offload}" "$@"
+# RUNNER=tenant_timing runs the cross-tenant timing check (Phase 3) instead of the session benchmark.
+if [[ "${RUNNER:-session_bench}" == "tenant_timing" ]]; then
+  "$py" -m benchmark.tenant_timing --arm "$arm" --base-url http://localhost:8010/v1 \
+    --model qwen2.5-7b-awq --gpu-kv-tokens "$capacity" --output-dir "${OUT:-$repo/results/kv-offload/security}" "$@"
+else
+  "$py" -m benchmark.session_bench run --arm "$arm" --base-url http://localhost:8010/v1 \
+    --model qwen2.5-7b-awq --gpu-kv-tokens "$capacity" --output-dir "${OUT:-$repo/results/kv-offload}" "$@"
+fi
 "${docker_cmd[@]}" logs "$container" >"$out/server.log" 2>&1
 curl -fs http://localhost:8010/metrics >"$out/metrics-after.txt" || true
