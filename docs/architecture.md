@@ -145,7 +145,7 @@ sequenceDiagram
   end
   B->>V: same prompt P (salt B or none)
   B->>V: control: new prompt, same length
-  Note over A,V: hit = TTFT about 0.02 s vs 0.35 to 0.5 s miss;<br/>20 pairs per case, counters confirm the source
+  Note over A,V: hit = TTFT about 0.02 s vs 0.35 to 0.5 s miss,<br/>20 pairs per case, counters confirm the source
 ```
 
 Findings, in one line each: without a salt every arm that holds the prompt leaks a timing signal; `cache_salt` works on the GPU and in the built-in A2 tier; LMCache's in-process connector ignored it (its adapter has no salt handling). Details and the storage facts are in the README section and [report 4.8](report.md).

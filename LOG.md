@@ -459,3 +459,4 @@ Data: `results/kv-offload/smoke/` (A1, A0, A2, A3, A4) and `results/kv-offload/s
 
 - Added `docs/architecture.md` (Mermaid diagrams: lab overview, repo layers, KV tier placement per arm, workload sequence, cross-tenant check, file roles, limits). Linked from the README intro and repo table; added a small data-flow diagram to the KV-cache section. No numbers added; no results touched.
 - `make render-check test lint` passed.
+- Fixed the section 3.3 diagram in `docs/architecture.md`: a `;` inside a sequence-diagram Note is a statement separator in Mermaid and broke rendering on GitHub; replaced by a comma.
