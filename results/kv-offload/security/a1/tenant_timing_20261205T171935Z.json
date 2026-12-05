@@ -1,0 +1,2760 @@
+{
+  "arm": "a1",
+  "generated_at_utc": "2026-12-05T17:19:35.332468+00:00",
+  "base_url": "http://localhost:8010/v1",
+  "model": "qwen2.5-7b-awq",
+  "settings": {
+    "length": 2048,
+    "pairs": 20,
+    "gpu_kv_tokens": 18720,
+    "salts": "tenant A and tenant B use different fixed strings when salt is on",
+    "max_tokens": 1,
+    "seed": 9000
+  },
+  "cases": [
+    {
+      "salt": "nosalt",
+      "where_prompt_can_be": "gpu",
+      "fillers_between": 0,
+      "summary": {
+        "pairs": 20,
+        "ttft_shared_p50": 0.01920465750117728,
+        "ttft_fresh_p50": 0.3474372364998999,
+        "ttft_same_tenant_p50": 0.01874706049966335,
+        "ttft_shared_p95": 0.023829540001315763,
+        "ttft_fresh_p95": 0.3508816459980153,
+        "shared_faster_than_fresh_by_half": 20,
+        "cross_tenant_cache_hits": 20,
+        "shared_hit_types": {
+          "gpu_hit": 20
+        },
+        "fresh_hit_types": {
+          "miss": 20
+        },
+        "same_tenant_hit_types": {
+          "gpu_hit": 20
+        }
+      },
+      "pairs": [
+        {
+          "pair": 0,
+          "shared": {
+            "ttft_seconds": 0.020326993999333354,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3486760369996773,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.03158665699811536,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 1,
+          "shared": {
+            "ttft_seconds": 0.01973590000125114,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          },
+          "fresh": {
+            "ttft_seconds": 0.34849322800073423,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.018270280997967348,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 2,
+          "shared": {
+            "ttft_seconds": 0.018099968998285476,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3454192930003046,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.017724930999975186,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 3,
+          "shared": {
+            "ttft_seconds": 0.019128006999380887,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3469528329987952,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.01773571200101287,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 4,
+          "shared": {
+            "ttft_seconds": 0.017952111000340665,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3455513289991359,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.02199839600143605,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 5,
+          "shared": {
+            "ttft_seconds": 0.025147062002361054,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3508816459980153,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.020175759000267135,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 6,
+          "shared": {
+            "ttft_seconds": 0.023349418999714544,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3475023200007854,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.02123036099874298,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 7,
+          "shared": {
+            "ttft_seconds": 0.023829540001315763,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          },
+          "fresh": {
+            "ttft_seconds": 0.34673160600141273,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.01947643200037419,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 8,
+          "shared": {
+            "ttft_seconds": 0.01925066400144715,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          },
+          "fresh": {
+            "ttft_seconds": 0.34813117800149485,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.017789610003092093,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 9,
+          "shared": {
+            "ttft_seconds": 0.017996869999478804,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          },
+          "fresh": {
+            "ttft_seconds": 0.34432669899979373,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.01976809299958404,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 10,
+          "shared": {
+            "ttft_seconds": 0.019158651000907412,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3530819989973679,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.01841942900136928,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 11,
+          "shared": {
+            "ttft_seconds": 0.018246913998154923,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3462683969992213,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.01776209700256004,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 12,
+          "shared": {
+            "ttft_seconds": 0.018146637998142978,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3451316870014125,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.01828520099661546,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 13,
+          "shared": {
+            "ttft_seconds": 0.018934515999717405,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          },
+          "fresh": {
+            "ttft_seconds": 0.34570492399871,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.017856870999821695,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 14,
+          "shared": {
+            "ttft_seconds": 0.01879573999758577,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3461614819971146,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.017839164000179153,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 15,
+          "shared": {
+            "ttft_seconds": 0.01867116300127236,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          },
+          "fresh": {
+            "ttft_seconds": 0.34737215299901436,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.01925199099787278,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 16,
+          "shared": {
+            "ttft_seconds": 0.0231271230004495,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3492850719994749,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.01803601099891239,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 17,
+          "shared": {
+            "ttft_seconds": 0.02068740599861485,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          },
+          "fresh": {
+            "ttft_seconds": 0.35004760200172313,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.019074691997957416,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 18,
+          "shared": {
+            "ttft_seconds": 0.020308320999902207,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          },
+          "fresh": {
+            "ttft_seconds": 0.34789485900182626,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.01981070000329055,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 19,
+          "shared": {
+            "ttft_seconds": 0.01961657399806427,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          },
+          "fresh": {
+            "ttft_seconds": 0.35074007600269397,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.019781472998147365,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        }
+      ]
+    },
+    {
+      "salt": "salt",
+      "where_prompt_can_be": "gpu",
+      "fillers_between": 0,
+      "summary": {
+        "pairs": 20,
+        "ttft_shared_p50": 0.3512906749983813,
+        "ttft_fresh_p50": 0.3506443885016779,
+        "ttft_same_tenant_p50": 0.02056895000168879,
+        "ttft_shared_p95": 0.3587612289993558,
+        "ttft_fresh_p95": 0.3567805419988872,
+        "shared_faster_than_fresh_by_half": 0,
+        "cross_tenant_cache_hits": 0,
+        "shared_hit_types": {
+          "miss": 20
+        },
+        "fresh_hit_types": {
+          "miss": 20
+        },
+        "same_tenant_hit_types": {
+          "gpu_hit": 20
+        }
+      },
+      "pairs": [
+        {
+          "pair": 0,
+          "shared": {
+            "ttft_seconds": 0.3492941320000682,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.34799040999860154,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.018417063998640515,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 1,
+          "shared": {
+            "ttft_seconds": 0.3490447160002077,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.34815798300041934,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.018086350999510614,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 2,
+          "shared": {
+            "ttft_seconds": 0.34874748299989733,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.34883063199958997,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.017746337998687522,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 3,
+          "shared": {
+            "ttft_seconds": 0.35042184900157736,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.35496271299780346,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.019886090001818957,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 4,
+          "shared": {
+            "ttft_seconds": 0.35062741599904257,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3492790380005317,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.023233277999679558,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 5,
+          "shared": {
+            "ttft_seconds": 0.3508416730001045,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3493785160026164,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.019799227997282287,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 6,
+          "shared": {
+            "ttft_seconds": 0.35124586199890473,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.35292948200003593,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.018912614999862853,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 7,
+          "shared": {
+            "ttft_seconds": 0.3517480830014392,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3535965219998616,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.021251810001558624,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 8,
+          "shared": {
+            "ttft_seconds": 0.3528586369975528,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3523306829993089,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.022851485999126453,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 9,
+          "shared": {
+            "ttft_seconds": 0.35428197200235445,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.34968587000184925,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.01900883100097417,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 10,
+          "shared": {
+            "ttft_seconds": 0.34872934800296207,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.34649888399872,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.01873482600058196,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 11,
+          "shared": {
+            "ttft_seconds": 0.3501600880008482,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.34724967800138984,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.018553113000962185,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 12,
+          "shared": {
+            "ttft_seconds": 0.34987614399869926,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.34742554299737094,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.029859700000088196,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 13,
+          "shared": {
+            "ttft_seconds": 0.3529100700034178,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3481160789997375,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.018527293999795802,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 14,
+          "shared": {
+            "ttft_seconds": 0.3587612289993558,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.35260927800118225,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.02429069800200523,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 15,
+          "shared": {
+            "ttft_seconds": 0.35133548799785785,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.35554233099901467,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.029482587000529747,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 16,
+          "shared": {
+            "ttft_seconds": 0.3538433459980297,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.358861810000235,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.03180688499924145,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 17,
+          "shared": {
+            "ttft_seconds": 0.35588745399945765,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.35212701199998264,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.022632985997915966,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 18,
+          "shared": {
+            "ttft_seconds": 0.3515777969987539,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.35160290700150654,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.02877460500167217,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 19,
+          "shared": {
+            "ttft_seconds": 0.36149110900078085,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3567805419988872,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.023458617000869708,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        }
+      ]
+    },
+    {
+      "salt": "nosalt",
+      "where_prompt_can_be": "tier",
+      "fillers_between": 15,
+      "summary": {
+        "pairs": 20,
+        "ttft_shared_p50": 0.3600829064998834,
+        "ttft_fresh_p50": 0.35702290150038607,
+        "ttft_same_tenant_p50": 0.030193407501428737,
+        "ttft_shared_p95": 0.36591127500287257,
+        "ttft_fresh_p95": 0.3687189219999709,
+        "shared_faster_than_fresh_by_half": 0,
+        "cross_tenant_cache_hits": 0,
+        "shared_hit_types": {
+          "miss": 20
+        },
+        "fresh_hit_types": {
+          "miss": 20
+        },
+        "same_tenant_hit_types": {
+          "gpu_hit": 20
+        }
+      },
+      "pairs": [
+        {
+          "pair": 0,
+          "shared": {
+            "ttft_seconds": 0.36478599600013695,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.36471546300163027,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.03102584400039632,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 1,
+          "shared": {
+            "ttft_seconds": 0.3605035799992038,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.35049503299887874,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.025642663000326138,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 2,
+          "shared": {
+            "ttft_seconds": 0.35747656500097946,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3592221500002779,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.03871311199691263,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 3,
+          "shared": {
+            "ttft_seconds": 0.3613794709999638,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3545059699972626,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.030095548001554562,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 4,
+          "shared": {
+            "ttft_seconds": 0.3592812499991851,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3687189219999709,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.04035144299996318,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 5,
+          "shared": {
+            "ttft_seconds": 0.3621333980008785,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3543566070002271,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.029261635998409474,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 6,
+          "shared": {
+            "ttft_seconds": 0.35485144300037064,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3560294669987343,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.025812338000832824,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 7,
+          "shared": {
+            "ttft_seconds": 0.35758425400126725,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.35339824999755365,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.026010958001279505,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 8,
+          "shared": {
+            "ttft_seconds": 0.36591127500287257,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3599722639992251,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.02623373700043885,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 9,
+          "shared": {
+            "ttft_seconds": 0.3781729840011394,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3797089799991227,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.03768279600262758,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 10,
+          "shared": {
+            "ttft_seconds": 0.354470025999035,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3559767810002086,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.028504620997409802,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 11,
+          "shared": {
+            "ttft_seconds": 0.3638651250003022,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.35544134700103314,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.02471098299793084,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 12,
+          "shared": {
+            "ttft_seconds": 0.3632986209995579,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3627712919987971,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.027638117000606144,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 13,
+          "shared": {
+            "ttft_seconds": 0.3537166509995586,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.35801633600203786,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.0359417809995648,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 14,
+          "shared": {
+            "ttft_seconds": 0.359662233000563,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3612843150003755,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.03193672599809361,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 15,
+          "shared": {
+            "ttft_seconds": 0.3514795669980231,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3549344349994499,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.03333970899984706,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 16,
+          "shared": {
+            "ttft_seconds": 0.3577296440016653,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.35436930099967867,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.038857497998833423,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 17,
+          "shared": {
+            "ttft_seconds": 0.36340090399971814,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.36356148199774907,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.03961176599841565,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 18,
+          "shared": {
+            "ttft_seconds": 0.3621617819990206,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.36459218000163673,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.030291267001302913,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        },
+        {
+          "pair": 19,
+          "shared": {
+            "ttft_seconds": 0.35672717499983264,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3548396909973235,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.0227319500008889,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 16.0,
+              "local_cache_hit": 2032.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "gpu_hit"
+          }
+        }
+      ]
+    },
+    {
+      "salt": "salt",
+      "where_prompt_can_be": "tier",
+      "fillers_between": 15,
+      "summary": {
+        "pairs": 20,
+        "ttft_shared_p50": 0.35889335600040795,
+        "ttft_fresh_p50": 0.3568819464999251,
+        "ttft_same_tenant_p50": 0.36107757950048835,
+        "ttft_shared_p95": 0.371244835001562,
+        "ttft_fresh_p95": 0.36598086600133684,
+        "shared_faster_than_fresh_by_half": 0,
+        "cross_tenant_cache_hits": 0,
+        "shared_hit_types": {
+          "miss": 20
+        },
+        "fresh_hit_types": {
+          "miss": 20
+        },
+        "same_tenant_hit_types": {
+          "miss": 20
+        }
+      },
+      "pairs": [
+        {
+          "pair": 0,
+          "shared": {
+            "ttft_seconds": 0.3606920579986763,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.36507964500196977,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.37019900099767256,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          }
+        },
+        {
+          "pair": 1,
+          "shared": {
+            "ttft_seconds": 0.35769853400051943,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3593805029995565,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.3568817020022834,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          }
+        },
+        {
+          "pair": 2,
+          "shared": {
+            "ttft_seconds": 0.36039278200041736,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.35806403999959,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.35934077599813463,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          }
+        },
+        {
+          "pair": 3,
+          "shared": {
+            "ttft_seconds": 0.35901758299951325,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3556783120002365,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.3621724650001852,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          }
+        },
+        {
+          "pair": 4,
+          "shared": {
+            "ttft_seconds": 0.3779318839988264,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3544743329985067,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.3661380800003826,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          }
+        },
+        {
+          "pair": 5,
+          "shared": {
+            "ttft_seconds": 0.3599361329979729,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3561130250018323,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.3542077169986442,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          }
+        },
+        {
+          "pair": 6,
+          "shared": {
+            "ttft_seconds": 0.370036288000847,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3614805359975435,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.36307790000137175,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          }
+        },
+        {
+          "pair": 7,
+          "shared": {
+            "ttft_seconds": 0.35221455999999307,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.35890600599668687,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.36606764499811106,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          }
+        },
+        {
+          "pair": 8,
+          "shared": {
+            "ttft_seconds": 0.35876912900130264,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3582017310000083,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.3596060829986527,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          }
+        },
+        {
+          "pair": 9,
+          "shared": {
+            "ttft_seconds": 0.36022386900003767,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.35751370700018015,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.3606305329994939,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          }
+        },
+        {
+          "pair": 10,
+          "shared": {
+            "ttft_seconds": 0.3564151389982726,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.36174152999956277,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.3543448480013467,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          }
+        },
+        {
+          "pair": 11,
+          "shared": {
+            "ttft_seconds": 0.35595363700122107,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.355250733999128,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.3738672569998016,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          }
+        },
+        {
+          "pair": 12,
+          "shared": {
+            "ttft_seconds": 0.3594675209969864,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3553442709999217,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.3559193900000537,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          }
+        },
+        {
+          "pair": 13,
+          "shared": {
+            "ttft_seconds": 0.3546241740004916,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.35545589399771416,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.3736971619982796,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          }
+        },
+        {
+          "pair": 14,
+          "shared": {
+            "ttft_seconds": 0.3582354120007949,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.35625018599967007,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.35892645900094067,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          }
+        },
+        {
+          "pair": 15,
+          "shared": {
+            "ttft_seconds": 0.3568591200019,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3557284050002636,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.35543974499887554,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          }
+        },
+        {
+          "pair": 16,
+          "shared": {
+            "ttft_seconds": 0.35825752100208774,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3666334379995533,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.3657742680006777,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          }
+        },
+        {
+          "pair": 17,
+          "shared": {
+            "ttft_seconds": 0.3565024159979657,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.36598086600133684,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.3719749169977149,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          }
+        },
+        {
+          "pair": 18,
+          "shared": {
+            "ttft_seconds": 0.3595311530007166,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.35220420899713645,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.3588852160028182,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          }
+        },
+        {
+          "pair": 19,
+          "shared": {
+            "ttft_seconds": 0.371244835001562,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "fresh": {
+            "ttft_seconds": 0.3549532530014403,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2032.0,
+              "local_cache_hit": 16.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          },
+          "same_tenant": {
+            "ttft_seconds": 0.36152462600148283,
+            "prompt_tokens": 2048,
+            "source_tokens": {
+              "local_compute": 2048.0,
+              "local_cache_hit": 0.0,
+              "external_kv_transfer": 0.0
+            },
+            "hit_type": "miss"
+          }
+        }
+      ]
+    }
+  ]
+}

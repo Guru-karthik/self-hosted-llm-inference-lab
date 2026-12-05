@@ -70,6 +70,7 @@ def summarize_case(pairs: list[dict[str, Any]]) -> dict[str, Any]:
             1 for p in pairs if p["shared"]["ttft_seconds"] is not None and p["fresh"]["ttft_seconds"] is not None
             and p["shared"]["ttft_seconds"] < 0.5 * p["fresh"]["ttft_seconds"]),
         "cross_tenant_cache_hits": leaked,
+        "empty_answers": sum(1 for p in pairs for k in ("shared", "fresh", "same_tenant") if p[k].get("empty_answer")),
         "shared_hit_types": hits("shared"), "fresh_hit_types": hits("fresh"), "same_tenant_hit_types": hits("same_tenant"),
     }
 
@@ -82,11 +83,16 @@ def run_case(args: argparse.Namespace, case_no: int, salt_mode: str, where: str,
 
     def send(messages: list[dict[str, str]], who: str) -> dict[str, Any]:
         before = fetch_sources(server_root)
-        result = chat_once(args.base_url, args.model, messages, args.timeout, salt(who), max_tokens=1)
+        result = chat_once(args.base_url, args.model, messages, args.timeout, salt(who), max_tokens=args.max_tokens)
         after = fetch_sources(server_root)
-        if not result["success"]:
+        empty_answer = False
+        if not result["success"] and result.get("first_event_seconds") is not None and result.get("prompt_tokens"):
+            # The server answered but the text is empty (seen after LMCache loads): time to the first
+            # stream event stands in for the first token, and the request is flagged.
+            result["ttft_seconds"], empty_answer = result["first_event_seconds"], True
+        elif not result["success"]:
             raise RuntimeError(f"request failed: {result['error']}")
-        return classify(result, before, after)
+        return {**classify(result, before, after), "empty_answer": empty_answer}
 
     for pair in range(args.pairs):
         unique = lambda role: build_context(SEED, case_no * 100000 + pair * 1000 + role, args.length, count_tokens)
@@ -113,6 +119,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--gpu-kv-tokens", type=int, required=True)
     parser.add_argument("--length", type=int, default=2048)
     parser.add_argument("--pairs", type=int, default=20)
+    parser.add_argument("--max-tokens", type=int, default=1)
     parser.add_argument("--timeout", type=float, default=300)
     parser.add_argument("--output-dir", type=Path, default=Path("results/kv-offload/security"))
     args = parser.parse_args(argv)
@@ -127,7 +134,7 @@ def main(argv: list[str] | None = None) -> int:
     path.write_text(json.dumps({
         "arm": args.arm, "generated_at_utc": started.isoformat(), "base_url": args.base_url, "model": args.model,
         "settings": {"length": args.length, "pairs": args.pairs, "gpu_kv_tokens": args.gpu_kv_tokens,
-                     "salts": "tenant A and tenant B use different fixed strings when salt is on", "max_tokens": 1,
+                     "salts": "tenant A and tenant B use different fixed strings when salt is on", "max_tokens": args.max_tokens,
                      "seed": SEED}, "cases": cases}, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {path}")
     return 0

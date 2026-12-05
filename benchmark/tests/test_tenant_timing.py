@@ -17,3 +17,12 @@ def test_summary_counts_cross_tenant_hits_and_fast_requests():
     assert summary["shared_faster_than_fresh_by_half"] == 1
     assert summary["shared_hit_types"] == {"tier_hit": 1, "miss": 1, "mixed_hit": 1}
     assert summary["pairs"] == 3
+
+
+def test_stream_without_text_still_reports_first_event_time():
+    from benchmark.session_bench import consume_session_stream
+    lines = ['data: {"choices": [{"delta": {}, "finish_reason": "stop"}]}',
+             'data: {"choices": [], "usage": {"prompt_tokens": 7}}', "data: [DONE]"]
+    result = consume_session_stream(lines, 0.0)
+    assert result["ttft_seconds"] is None and result["first_event_seconds"] is not None
+    assert result["prompt_tokens"] == 7

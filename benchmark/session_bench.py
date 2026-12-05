@@ -133,9 +133,12 @@ def hit_shares(delta: dict[str, float]) -> dict[str, float | None]:
 def consume_session_stream(lines: Iterable[str | bytes], request_started: float) -> dict[str, Any]:
     """TTFT, answer text and the usage block of one streamed chat completion."""
     ttft = None
+    first_event = None
     parts: list[str] = []
     usage: dict[str, Any] = {}
     for payload in parse_sse_data(lines):
+        if first_event is None and payload.get("choices"):
+            first_event = time.monotonic() - request_started
         for choice in payload.get("choices") or []:
             content = (choice.get("delta") or {}).get("content")
             if isinstance(content, str) and content:
@@ -147,6 +150,7 @@ def consume_session_stream(lines: Iterable[str | bytes], request_started: float)
     details = usage.get("prompt_tokens_details") or {}
     return {
         "ttft_seconds": ttft,
+        "first_event_seconds": first_event,
         "text": "".join(parts),
         "prompt_tokens": usage.get("prompt_tokens"),
         "completion_tokens": usage.get("completion_tokens"),

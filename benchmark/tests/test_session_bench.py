@@ -90,7 +90,7 @@ def test_consume_session_stream_reads_text_ttft_and_cached_tokens(monkeypatch):
         "data: [DONE]",
     ]
     result = consume_session_stream(lines, request_started=2.0)
-    assert result == {"ttft_seconds": 0.5, "text": "hello", "prompt_tokens": 1000,
+    assert result == {"ttft_seconds": 0.5, "first_event_seconds": 0.5, "text": "hello", "prompt_tokens": 1000,
                       "completion_tokens": 2, "cached_tokens": 960}
 
 
